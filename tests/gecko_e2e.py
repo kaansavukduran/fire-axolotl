@@ -185,8 +185,6 @@ try:
     check_policy(driver)
     record('Shipped policies lock local inference and model-backed tools off')
     record('Shipped privacy policy disables telemetry and sponsored content while preserving Mozilla account capability')
-    driver.set_context('content')
-    driver.set_context('chrome')
     check_transfer(driver, record, NATIVE, f'http://127.0.0.1:{server.server_port}')
     driver.set_context('content')
     driver.get('about:preferences')
@@ -212,6 +210,13 @@ try:
       const fetch = async () => ({json: async () => messages});
     ''' + native_script
     if not NATIVE:
+        # Restrict discovery in the source harness to the synthetic test profile.
+        # The selection, preview, import and writes still run through the real UI.
+        folder = ROOT / 'work/ui-transfer'
+        folder.mkdir(exist_ok=True)
+        (folder/'Bookmarks').write_text(json.dumps({'roots':{'other':{'children':[{'name':'Preview demo','url':'https://example.invalid/ui-bookmark'}]}}}))
+        harness = harness.replace('chrome://browser/content/aion-runner/', 'resource://ax-transfer-test/')
+        harness = harness.replace('await api().profiles(source.value)', json.dumps([{'path':str(folder),'label':'Test User'}]))
         driver.execute_script(harness, markup, messages)
     driver.execute_async_script('window.gotoPref(Services.prefs.getBoolPref("browser.settings-redesign.enabled", false) ? "appearance" : "general").then(()=>arguments[0](true));')
     wait.until(lambda d: d.find_element(By.CSS_SELECTOR, '[data-aion-l10n="tabLayout"]').text == 'Tab layout')
@@ -234,9 +239,27 @@ try:
     assert driver.find_element(By.ID,'ax-source').is_displayed()
     assert not driver.find_element(By.ID,'ax-run').is_enabled()
     record('Import available in preferences and requires a preview')
+    if not NATIVE:
+        choose_option(driver,'ax-source','chrome')
+        wait.until(lambda d:d.find_element(By.ID,'ax-preview').is_enabled())
+        assert 'Test User' in driver.find_element(By.ID,'ax-profile').text
+        driver.find_element(By.ID,'ax-tabs').click()
+        driver.find_element(By.ID,'ax-preview').click()
+        wait.until(lambda d:d.find_element(By.ID,'ax-run').is_enabled())
+        assert 'bookmarks 1' in driver.find_element(By.ID,'ax-status').text
+        driver.find_element(By.ID,'ax-tabs').click()
+        assert not driver.find_element(By.ID,'ax-run').is_enabled()
+        driver.find_element(By.ID,'ax-tabs').click()
+        driver.find_element(By.ID,'ax-preview').click()
+        wait.until(lambda d:d.find_element(By.ID,'ax-run').is_enabled())
+        driver.find_element(By.ID,'ax-run').click()
+        wait.until(lambda d:'Import complete' in d.find_element(By.ID,'ax-status').text)
+        assert not driver.find_element(By.ID,'ax-run').is_enabled()
+        driver.set_context('chrome')
+        assert driver.execute_async_script("""ChromeUtils.importESModule('resource://gre/modules/PlacesUtils.sys.mjs').PlacesUtils.bookmarks.fetch({url:'https://example.invalid/ui-bookmark'}).then(b=>arguments[0](b?.title));""") == 'Preview demo'
+        driver.set_context('content')
+        record('Profile and data selection, preview invalidation and confirmed bookmark import through Settings')
     preferences_handle = driver.current_window_handle
-    driver.set_context('chrome')
-    driver.set_context('content')
     choose_option(driver, 'aion-browser-font', 'opendyslexic')
     driver.set_context('chrome')
     wait.until(lambda d: d.execute_script('return document.documentElement.dataset.aionFont') == 'opendyslexic')

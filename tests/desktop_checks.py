@@ -31,6 +31,14 @@ def check_addons(driver, record):
 
 def check_toolbar(driver, record, artifacts):
     driver.set_window_size(1850, 900)
+    paint = driver.execute_script("""
+      const css = selector => getComputedStyle(document.querySelector(selector));
+      return [css('#navigator-toolbox').backgroundImage,css('.tabbrowser-tab[selected] .tab-background').borderTopLeftRadius,
+        css('#urlbar-background').borderTopLeftRadius,document.getElementById('PersonalToolbar').collapsed];
+    """)
+    print('Toolbar appearance',paint,flush=True)
+    assert 'linear-gradient' in paint[0] and paint[1:3] == ['18px','18px'] and paint[3], paint
+    record('Dark gradient, pill tabs, rounded address field and hidden bookmarks bar')
     driver.save_screenshot(str(artifacts / 'toolbar.png'))
     line = next(s for s in (ROOT / 'browser/preferences/fire-axolotl.js').read_text().splitlines() if 'uiCustomization.state' in s)
     defaults = json.loads(json.loads(line.split(', ', 1)[1][:-2]))['placements']
@@ -39,7 +47,6 @@ def check_toolbar(driver, record, artifacts):
         return Object.fromEntries(['TabsToolbar','nav-bar'].map(area=>[area,ui.getWidgetIdsInArea(area)]));
     """)
     print(actual, flush=True)
-    print(driver.execute_script("""return Services.prefs.getDefaultBranch("").getStringPref("browser.uiCustomization.state","missing")"""), flush=True)
     for area, items in defaults.items():
         assert [i for i in actual[area] if i in items] == items, area
         for item in items:
