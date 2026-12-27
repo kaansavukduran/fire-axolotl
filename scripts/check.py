@@ -15,7 +15,11 @@ translations = {lang: json.loads((native / f'aion-{lang}.json').read_text()) for
 keys = translations['en'].keys()
 assert translations['tr'].keys() == keys
 assert all(v['message'].strip() for messages in translations.values() for v in messages.values())
-for file in (ROOT / 'browser/native').glob('*.js'):
+exporter = ROOT / 'tools/session-export'
+export_manifest = json.loads((exporter / 'manifest.json').read_text())
+assert export_manifest['permissions'] == ['tabs','bookmarks'] and not export_manifest.get('host_permissions')
+assert export_manifest['incognito'] == 'not_allowed'
+for file in [*native.glob('*.js'), exporter / 'export.js']:
     subprocess.run(['node', '--check', str(file)], check=True)
 for file in (ROOT / 'browser/native/aion-runner').glob('*.mjs'):
     subprocess.run(['node', '--check', str(file)], check=True)

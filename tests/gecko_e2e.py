@@ -285,7 +285,9 @@ try:
     assert driver.execute_script('return getComputedStyle(document.body).backgroundColor') == 'rgb(238, 244, 255)'
     driver.close(); driver.switch_to.window(preferences_handle)
     record('Automatic website preference follows dark browser theme without forced site recoloring')
-    driver.find_element(By.ID, 'aion-customize-toolbar').click()
+    customize = driver.find_element(By.ID, 'aion-customize-toolbar')
+    driver.execute_script("arguments[0].scrollIntoView({block:'center',behavior:'instant'})",customize)
+    customize.click()
     driver.set_context('chrome')
     wait.until(lambda d: d.execute_script('return document.documentElement.hasAttribute("customizing")'))
     driver.execute_script('gCustomizeMode.exit()')

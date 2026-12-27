@@ -26,13 +26,13 @@ Firefox and Mozilla are trademarks of the Mozilla Foundation. Fire Axolotl is no
 
 Source: https://github.com/google/fonts/tree/main/ofl/lexend
 
-Copyright 2018 The Lexend Project Authors. SIL Open Font License 1.1, including its reserved-font-name provisions. Original font file and full license are included in `browser/extension/fonts/`. The font was not renamed or modified. Turkish glyph support was verified from the font's cmap table.
+Copyright 2018 The Lexend Project Authors. SIL Open Font License 1.1, including its reserved-font-name provisions. Original font file and full license are included in `browser/native/fonts/`. The font was not renamed or modified. Turkish glyph support was verified from the font's cmap table.
 
 ## OpenDyslexic
 
 Unmodified OpenDyslexic Regular and Bold font files from author repository snapshot `1824da5c0e41dc3e13ffc7f3a636dcaf695d61b7`: https://github.com/antijingoist/opendyslexic/tree/1824da5c0e41dc3e13ffc7f3a636dcaf695d61b7
 
-Copyright Abbie Gonzalez, Reserved Font Name OpenDyslexic. SIL Open Font License 1.1; the full notice is included as `browser/extension/fonts/OpenDyslexic-OFL.txt`. The author's current project home is https://opendyslexic.org/ and source host is https://forge.hackers.town/antijingoist/opendyslexic. This project uses the recorded author-published snapshot, not a claim to the newest font release. Both included font files were verified for Çç Ğğ Iı İi Öö Şş Üü. File hashes are in `fonts/SOURCES.json`. No medical efficacy claim is made.
+Copyright Abbie Gonzalez, Reserved Font Name OpenDyslexic. SIL Open Font License 1.1; the full notice is included as `browser/native/fonts/OpenDyslexic-OFL.txt`. The author's current project home is https://opendyslexic.org/ and source host is https://forge.hackers.town/antijingoist/opendyslexic. This project uses the recorded author-published snapshot, not a claim to the newest font release. Both included font files were verified for Çç Ğğ Iı İi Öö Şş Üü. File hashes are in `fonts/SOURCES.json`. No medical efficacy claim is made.
 
 ## Aion artwork
 
@@ -40,17 +40,13 @@ The project owner confirmed that the Aion character reference sheets were genera
 
 The project source license applies to the repository's original Aion artwork to the extent the project owner holds licensable rights. It grants no Mozilla or OpenAI trademark rights. See `branding/PROVENANCE.md`.
 
-## Existing extension names
+## Desktop extensions
 
-Bitwarden, DeepL, DuckDuckGo, Enhancer for YouTube, Firefox Multi-Account Containers, Global Speed, Netflix 1080p UA, Search by Image, Temporary Containers, uBlock Origin, Dark Reader and QR Code identify existing tools from a user-supplied screenshot. Their code, icons and store screenshots have not been copied into the repository. Mentioning them does not imply affiliation or endorsement.
+See [the add-on notices](docs/ADDONS.md) and [version and source hashes](addons.json). Each extension retains its own license and authorship.
 
 ## uBlock Origin
 
 uBlock Origin 1.78.2, Copyright Raymond Hill and contributors, GPL-3.0-or-later. The unmodified official signed Firefox package is fetched and hash-verified at build time, separately from the MPL-licensed Aion companion. `components.json` pins its package, source, submodules and uAssets revisions. The native distribution includes complete corresponding source and retained component/list/library/font notices in `distribution/sources/`. See [COMPONENTS.md](docs/COMPONENTS.md) for reproduction and network/permission details. Its authors do not endorse Fire Axolotl.
-
-## Companion artwork
-
-The owner explicitly authorized using their existing custom Aion ChatGPT Pet and generating matching cartoon companions for this browser. The Aion PNG is unchanged; the lamb, wolf and owl frames were generated from the owner's character references, then registered and encoded without drawing procedural bodies. Source/packaged hashes and transformations are in `browser/extension/characters/PROVENANCE.json`. Built-in ChatGPT pet artwork such as Dot is not bundled. The artwork licensing limits described above also apply to these generated frames.
 
 Future reused components require a recorded source version, license compatibility review, retained notices and appropriate source availability. Free download alone does not establish redistribution rights.
 

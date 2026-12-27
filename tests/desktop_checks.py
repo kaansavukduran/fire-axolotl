@@ -39,7 +39,8 @@ def check_toolbar(driver, record, artifacts):
     print('Toolbar appearance',paint,flush=True)
     assert 'linear-gradient' in paint[0] and paint[1:3] == ['18px','18px'] and paint[3], paint
     record('Dark gradient, pill tabs, rounded address field and hidden bookmarks bar')
-    driver.save_screenshot(str(artifacts / 'toolbar.png'))
+    from gecko_controls import capture_screenshot
+    capture_screenshot(driver, str(artifacts / 'toolbar.png'))
     line = next(s for s in (ROOT / 'browser/preferences/fire-axolotl.js').read_text().splitlines() if 'uiCustomization.state' in s)
     defaults = json.loads(json.loads(line.split(', ', 1)[1][:-2]))['placements']
     actual = driver.execute_script("""

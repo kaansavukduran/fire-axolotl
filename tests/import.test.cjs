@@ -61,3 +61,29 @@ if (fs.existsSync('work/chrome-fixture/sample.bin')) {
     assert.equal(windows[0].selected,2);
   });
 }
+test('Live export uses only the current profile and strips private windows, sensitive fields and bookmarklets',async()=>{
+  const vm=require('node:vm');
+  let click, blob, reads=0;
+  const action={addEventListener:(_,fn)=>click=fn};
+  const page={getElementById:()=>action,createElement:()=>({click(){}})};
+  class OutputURL extends URL { static createObjectURL(data) { blob=data;return 'blob:local'; } }
+  const browser={
+    i18n:{getUILanguage:()=> 'tr'},
+    windows:{getAll:async()=>{
+      reads++;
+      return [{incognito:true,tabs:[{url:'https://private.test'}]},
+        {focused:true,tabs:[{url:'chrome://settings'},{url:'https://ok.test',pinned:true,active:true,title:'secret'}]}];
+    }},
+    bookmarks:{getTree:async()=>[{children:[{id:'1',children:[{title:'İş',children:[{url:'javascript:bad'},{url:'https://ok.test',title:'Örnek'}]}]}]}]}
+  };
+  vm.runInNewContext(fs.readFileSync('tools/session-export/export.js','utf8'),{URL:OutputURL,browser,document:page,Blob,setTimeout:()=>{}});
+  assert.equal(reads,0);
+  await click();
+  const json=await blob.text();
+  assert.doesNotMatch(json,/private|secret|javascript:|chrome:/);
+  const data=JSON.parse(json);
+  const {cleanWindows,bookmarkTrees,statistics}=await api;
+  assert.equal(data.format,'axolotl-transfer-1');
+  assert.deepEqual(statistics({windows:cleanWindows(data.windows),trees:bookmarkTrees(data.groups)}),[1,1,1]);
+  assert.equal(data.windows[0].tabs[0].pinned,true);
+});

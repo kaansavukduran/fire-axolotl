@@ -38,7 +38,7 @@ save.addEventListener('click',async () => {
     const [root] = await api.bookmarks.getTree();
     const groups = [[],[],[],[]];
     for (const folder of root.children) {
-      const target = {bookmarks_bar:0,other:1,mobile:2}[folder.folderType] ??
+      const target = {'bookmarks-bar':0,bookmarks_bar:0,other:1,mobile:2}[folder.folderType] ??
         ({1:0,2:1,3:2,toolbar_____:0,unfiled_____:1,mobile______:2,menu________:3})[folder.id];
       if (folder.unmodifiable || target === undefined) continue;
       groups[target] = groups[target].concat(children(folder.children));
