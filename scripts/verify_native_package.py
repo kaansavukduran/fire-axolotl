@@ -23,6 +23,8 @@ def verify(package):
             name = PurePosixPath(entry)
             if name.is_absolute() or '..' in name.parts or (windows and ('\\' in entry or ':' in entry)):
                 raise ValueError('Unsafe package path')
+            if name.name.lower() in {'onnxruntime.dll', 'libonnxruntime.so', 'libonnxruntime.dylib'} or name.suffix.lower() in {'.onnx', '.gguf'}:
+                raise ValueError(f'Unexpected local inference payload: {name}')
         unique = [name.casefold() for name in names] if windows else names
         if len(unique) != len(set(unique)):
             raise ValueError('Duplicate package paths')

@@ -29,7 +29,6 @@ def check_source_delta(base):
     allowed = {'branding/PROVENANCE.md', 'browser/native/aion-chrome.js', 'browser/native/aion-layout.js', 'browser/native/aion-layout.inc.xhtml', 'scripts/prepare_source.py', 'browser/extension/_locales/tr/messages.json', 'browser/extension/_locales/en/messages.json'}
     allowed.update('browser/native/aion-runner/' + name for name in ['AionRunnerParent.sys.mjs', 'AionRunnerChild.sys.mjs', 'card.sys.mjs', 'world.sys.mjs', 'game.sys.mjs', 'aion-runner.png', 'PROVENANCE.json'])
     allowed.update(['localization.json', 'scripts/localization.py', 'browser/preferences/fire-axolotl.js'])
-    allowed.update('browser/native/aion-runner/' + name for name in ['AionToolsParent.sys.mjs', 'AionToolsChild.sys.mjs'])
     allowed.update('browser/native/aion-runner/' + name for name in ['toolbar.sys.mjs', 'aion-wallpaper.png', 'WALLPAPER-PROVENANCE.json', 'ENDLESS-RUN.json'])
     allowed.update('browser/extension/' + name for name in ['manifest.json', 'background.js', 'popup.html', 'popup.js', 'ui.css', 'image-search.js', 'container-menus.js', 'settings.html'])
     allowed.update(p.relative_to(ROOT).as_posix() for p in (ROOT / 'browser/game').iterdir() if p.is_file())
@@ -65,7 +64,7 @@ def check_source_delta(base):
     old_preferences = subprocess.check_output(['git', 'show', base + ':browser/preferences/fire-axolotl.js'], cwd=ROOT).decode()
     if 'pref("intl.locale.requested", "");' not in old_preferences:
         old_preferences = old_preferences.replace('/* SPDX-License-Identifier: MPL-2.0 */\n', '/* SPDX-License-Identifier: MPL-2.0 */\n' + LOCALE_DEFAULT)
-    if old_preferences + TOOLBAR_DEFAULTS != (ROOT / 'browser/preferences/fire-axolotl.js').read_text():
+    if (ROOT / 'browser/preferences/fire-axolotl.js').read_text() not in (old_preferences, old_preferences + TOOLBAR_DEFAULTS):
         raise ValueError('Only the OS-language and reviewed new-profile toolbar defaults are allowed')
     return changed
 

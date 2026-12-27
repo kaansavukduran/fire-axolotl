@@ -75,7 +75,7 @@ try:
     wait.until(EC.element_to_be_clickable((By.ID,'expand-tools'))).click()
     control = wait.until(lambda d: next((h for h in d.window_handles if h not in {source,original_control}),None))
     driver.switch_to.window(original_control); driver.close(); driver.switch_to.window(control); ready()
-    wait.until(EC.visibility_of_element_located((By.ID,'native-translation')))
+    wait.until(EC.visibility_of_element_located((By.ID,'source-text')))
     assert 'view=tab' in driver.current_url
     driver.find_element(By.ID,'source-text').send_keys('Öğrenme · Hello world')
     driver.find_element(By.ID,'tab-containers').click()
@@ -144,13 +144,13 @@ try:
     driver.close();driver.switch_to.window(control)
 
     driver.find_element(By.ID,'tab-translation').click()
-    driver.find_element(By.ID,'native-translation').click()
-    local = wait.until(lambda d: next((h for h in d.window_handles if h not in {source,control}),None))
-    driver.switch_to.window(local)
-    wait.until(lambda d: d.current_url.split('#', 1)[0] == 'about:translations')
-    wait.until(lambda d: d.find_elements(By.CSS_SELECTOR,'textarea, [contenteditable=true]'))
-    capture_screenshot(driver, OUT / 'native-translator.png')
-    record('Normal Aion button opens the actual on-device Firefox translation UI')
+    assert not driver.find_elements(By.ID,'native-translation')
+    driver.find_element(By.ID,'translate').click()
+    service = wait.until(lambda d: next((h for h in d.window_handles if h not in {source,control}),None))
+    driver.switch_to.window(service)
+    wait.until(lambda d: d.current_url == base + 'settings.html#translation-settings')
+    assert wait.until(EC.visibility_of_element_located((By.ID,'endpoint'))).get_attribute('value') == ''
+    record('Translation with no provider opens empty service settings')
     driver.close();driver.switch_to.window(control)
     driver.find_element(By.ID,'tab-video').send_keys(Keys.HOME)
     assert driver.find_element(By.ID,'tab-translation').get_attribute('aria-selected') == 'true'
@@ -197,9 +197,8 @@ finally:
         driver.set_context('chrome')
         capture_screenshot(driver, OUT / 'last-window.png')
         (OUT / 'context-menu-state.json').write_text(json.dumps(driver.execute_script('return [...document.querySelectorAll("#contentAreaContextMenu menuitem,#contentAreaContextMenu menu")].filter(e=>e.id.includes("aion")).map(e=>({id:e.id,label:e.getAttribute("label"),hidden:e.hidden}));'),ensure_ascii=False,indent=2))
-        (OUT / 'actor-state.json').write_text(json.dumps(driver.execute_script('try {const g=gBrowser.selectedBrowser.browsingContext.currentWindowGlobal;const a=g.getActor("AionTools");return {uri:g.documentURI.spec,scheme:g.documentURI.scheme,path:g.documentURI.pathQueryRef,policy:WebExtensionPolicy.getByURI(g.documentURI)?.id,open:typeof gBrowser.selectedBrowser.documentGlobal.openTrustedLinkIn,actor:a.constructor.name};}catch(e){return {error:String(e)};}'),indent=2))
         (OUT / 'popup-dimensions.json').write_text(json.dumps(driver.execute_script('return [...document.querySelectorAll(".webextension-popup-browser")].map(b=>({width:b.getBoundingClientRect().width,height:b.getBoundingClientRect().height,src:b.getAttribute("src")}));'),indent=2))
     except Exception:
         pass
-    (OUT / 'results.json').write_text(json.dumps({'passed':passed,'mode':'actual-compiled-fork-tools','limits':'Synthetic page/cookie/text only. Opening native translation UI alone is not proof that model downloads or inference succeed.'},ensure_ascii=False,indent=2)+'\n')
+    (OUT / 'results.json').write_text(json.dumps({'passed':passed,'mode':'actual-compiled-fork-tools','limits':'Synthetic page/cookie/text only.'},ensure_ascii=False,indent=2)+'\n')
     driver.quit(); server.shutdown(); server.server_close()

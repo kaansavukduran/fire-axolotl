@@ -7,6 +7,7 @@ this test: compiled product identity and native built-in loading are required.
 import json
 import os
 from pathlib import Path
+from native_no_local_ai import check_native
 from selenium import webdriver
 from selenium.webdriver.common.by import By
 from selenium.webdriver.firefox.options import Options
@@ -39,6 +40,8 @@ try:
     assert identity['id'] == '{75450dd9-387d-4289-8b23-7ad6609fa530}', identity
     assert identity['name'] == 'FireAxolotl', identity
     record('Compiled fork has its own application identity')
+    check_native(driver)
+    record('Local AI runtimes, translator and privileged bridge absent')
     assert driver.execute_script('return Services.prefs.getBoolPref("sidebar.verticalTabs",false);') is False
     assert driver.execute_script('return gBrowser.tabContainer.getAttribute("orient");') == 'horizontal'
     record('Fresh native profile defaults to top horizontal tabs')
@@ -114,5 +117,5 @@ try:
     assert not driver.find_element(By.ID, 'aionLayoutGroup').is_displayed()
     record('Aion appearance controls do not leak into Account/Sync settings')
 finally:
-    (ARTIFACTS / 'results.json').write_text(json.dumps({'identity': locals().get('identity'), 'addons': locals().get('addons'), 'passed': results}, ensure_ascii=False, indent=2) + '\n')
+    (ARTIFACTS / 'results.json').write_text(json.dumps({'local_ai_removed': 'Local AI runtimes, translator and privileged bridge absent' in results, 'identity': locals().get('identity'), 'addons': locals().get('addons'), 'passed': results}, ensure_ascii=False, indent=2) + '\n')
     driver.quit()

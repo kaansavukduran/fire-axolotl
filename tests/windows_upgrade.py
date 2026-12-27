@@ -10,6 +10,7 @@ import sys
 import tempfile
 import urllib.request
 import winreg
+from native_no_local_ai import check_native
 from selenium import webdriver
 from selenium.webdriver.common.by import By
 from selenium.webdriver.firefox.options import Options
@@ -19,8 +20,8 @@ from selenium.webdriver.support.ui import WebDriverWait
 ROOT = Path(__file__).resolve().parents[1]
 WORK = ROOT / 'work/windows-upgrade'
 WORK.mkdir(parents=True, exist_ok=True)
-OLD_URL = 'https://github.com/kaansavukduran/fire-axolotl/releases/download/v0.3.1-dev.20261110-windows/fire-axolotl-0.3.1-dev.20261110.1-windows-x86_64-Setup.exe'
-OLD_SHA = '120cfbae0e815247da7f66ceb7fb6767adb2b3468f705475c04d012f45ed86ce'
+OLD_URL = 'https://github.com/kaansavukduran/fire-axolotl/releases/download/v0.4.0-dev.20261111-windows/fire-axolotl-0.4.0-dev.20261111.1-windows-x86_64-Setup.exe'
+OLD_SHA = 'c53cc4ee2f28cf2489f2b854c7fb6554e333c01fcc31672472ee2e080037c048'
 destination = Path(os.environ['RUNNER_TEMP']) / 'FireAxolotlUpgrade'
 assert not destination.exists(), 'The synthetic upgrade installation target must be fresh'
 binary = destination / 'fire-axolotl.exe'
@@ -93,8 +94,9 @@ try:
     driver = start()
     before = identity()
     before_tools = driver.execute_async_script('const done=arguments[0];ChromeUtils.importESModule("resource://gre/modules/AddonManager.sys.mjs").AddonManager.getAddonByID("aion@fire-axolotl.browser").then(a=>done(a.version));')
-    assert before_tools == "0.3.1"
+    assert before_tools == "0.4.0"
     driver.execute_script('CustomizableUI.removeWidgetFromArea("downloads-button");')
+    driver.execute_script('Services.prefs.setBoolPref("browser.ml.enable",true); Services.prefs.setBoolPref("browser.translations.enable",true);')
     assert before['version'].removesuffix('esr') == '153.7.0'
     driver.execute_script('Services.prefs.setIntPref("fireaxolotl.newtabGame.best",37); Services.prefs.setStringPref("fireaxolotl.ui.font","opendyslexic"); Services.prefs.setBoolPref("sidebar.position_start",true); Services.prefs.setBoolPref("sidebar.verticalTabs",true); Services.locale.requestedLocales=["tr"];')
     seeded = driver.execute_async_script('const done=arguments[0]; (async()=>{const info=Cc["@mozilla.org/login-manager/loginInfo;1"].createInstance(Ci.nsILoginInfo);info.init("https://example.invalid","https://example.invalid",null,"upgrade-fixture","local-fixture-not-a-user-password","username","password");await Services.logins.addLoginAsync(info);await ChromeUtils.importESModule("resource://gre/modules/PlacesUtils.sys.mjs").PlacesUtils.bookmarks.insert({parentGuid:"unfiled_____",url:"https://example.invalid/fire-axolotl-upgrade",title:"Güncelleme · Yer imi"});return true;})().then(done);')
@@ -130,7 +132,8 @@ try:
     driver = start()
     after = identity()
     after_tools = driver.execute_async_script('const done=arguments[0];ChromeUtils.importESModule("resource://gre/modules/AddonManager.sys.mjs").AddonManager.getAddonByID("aion@fire-axolotl.browser").then(a=>done(a.version));')
-    assert after_tools == "0.4.0"
+    assert after_tools == "0.5.0"
+    check_native(driver)
     assert after['version'].removesuffix('esr') == json.loads((ROOT / 'upstream.json').read_text())['version'].removesuffix('esr')
     state = driver.execute_async_script('const done=arguments[0];(async()=>{const b=await ChromeUtils.importESModule("resource://gre/modules/PlacesUtils.sys.mjs").PlacesUtils.bookmarks.fetch({url:"https://example.invalid/fire-axolotl-upgrade"});const logins=await Services.logins.getAllLogins();return {bookmark:b?.title,password:logins.some(l=>l.username==="upgrade-fixture"&&l.password==="local-fixture-not-a-user-password"),best:Services.prefs.getIntPref("fireaxolotl.newtabGame.best"),font:Services.prefs.getStringPref("fireaxolotl.ui.font"),vertical:Services.prefs.getBoolPref("sidebar.verticalTabs"),locale:Services.locale.appLocaleAsBCP47,toolbarCustomized:!CustomizableUI.getWidgetIdsInArea("nav-bar").includes("downloads-button")};})().then(done);')
     assert state == {'bookmark': 'Güncelleme · Yer imi', 'password': True, 'best': 37, 'font': 'opendyslexic', 'vertical': True, 'locale': 'tr', 'toolbarCustomized': True}
@@ -146,17 +149,13 @@ try:
     wait.until(lambda d: d.execute_script('return document.body.dataset.ready === "true";'))
     wait.until(lambda d: 'Güncelleme · İş' in d.find_element(By.ID, 'container').text)
     driver.find_element(By.ID, 'tab-translation').click()
-    before_windows = set(driver.window_handles)
-    driver.find_element(By.ID, 'native-translation').click()
-    translated_window = wait.until(lambda d: next((h for h in d.window_handles if h not in before_windows), None))
-    driver.switch_to.window(translated_window)
-    wait.until(lambda d: d.current_url.split('#', 1)[0] == 'about:translations')
-    bridge_after_upgrade_verified = True
+    assert not driver.find_elements(By.ID, 'native-translation')
+    assert driver.find_element(By.ID, 'translate').is_displayed()
     driver.quit()
     driver = None
     assert hashlib.sha256(marker.read_bytes()).hexdigest() == marker_sha
     assert choices() == before_choice
-    report.update(passed=True, toolbar_customization_preserved=True, from_identity=before, to_identity=after, from_tools_version=before_tools, to_tools_version=after_tools, bridge_after_upgrade_verified=bridge_after_upgrade_verified, previous_installer_sha256=OLD_SHA, installed_payload=json.loads(payload.read_text()), profile_data_preserved=True, password_fixture_preserved=True, companion_data_preserved=True, default_browser_preserved=True, same_install_directory=True, limits='Manual offline Setup upgrade with a synthetic profile. This is not a signed MAR, automatic updater, real account or real-user password test.')
+    report.update(passed=True, toolbar_customization_preserved=True, from_identity=before, to_identity=after, from_tools_version=before_tools, to_tools_version=after_tools, local_ai_removed=True, previous_installer_sha256=OLD_SHA, installed_payload=json.loads(payload.read_text()), profile_data_preserved=True, password_fixture_preserved=True, companion_data_preserved=True, default_browser_preserved=True, same_install_directory=True, limits='Manual offline Setup upgrade with a synthetic profile. This is not a signed MAR, automatic updater, real account or real-user password test.')
 finally:
     try:
         if driver:
@@ -175,4 +174,4 @@ finally:
     finally:
         (WORK / 'results.json').write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
 assert report['passed']
-print('Actual Setup upgrade Aion0.3.1 →0.4.0 on ESR153.7 preserved synthetic native passwords, bookmarks, language, appearance, local record, containers, vocabulary and custom PNG without changing the default browser')
+print('Actual Setup upgrade Aion 0.4.0 to 0.5.0 preserved synthetic native passwords, bookmarks, language, appearance, local record, containers, vocabulary and custom PNG without changing the default browser')

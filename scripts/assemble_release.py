@@ -39,22 +39,21 @@ def main():
     if checks['integration']['mode'] != 'compiled-fork' or len(checks['integration']['passed']) < 34 or checks['game']['mode'] != 'compiled-fork-normal-newtab' or len(checks['game']['passed']) < 11 or not checks['game'].get('full_game') or not checks['game'].get('offline_first_launch_verified') or not checks['game'].get('isolated_principal_verified') or checks['languages']['mode'] != 'compiled-fork-native-languages' or len(checks['languages']['passed']) < 10:
         raise ValueError('Installed integration, game or native-language validation is incomplete')
     checks['tools_workspace'] = json.loads((ROOT / 'work/tools-test-artifacts/results.json').read_text(encoding='utf-8'))
-    checks['native_translation'] = json.loads((ROOT / 'work/translation-test-artifacts/results.json').read_text(encoding='utf-8'))
-    if len(checks['tools_workspace']['passed']) < 9 or not checks['native_translation']['passed'] or not checks['native_translation'].get('offline_inference_verified'):
-        raise ValueError('Actual tools UI or native offline translation verification is incomplete')
+    if len(checks['tools_workspace']['passed']) < 9 or not checks['installed_browser'].get('local_ai_removed'):
+        raise ValueError('Actual tools UI or local AI removal verification is incomplete')
     checks['newtab_workspace'] = json.loads((ROOT / 'work/newtab-test-artifacts/results.json').read_text(encoding='utf-8'))
     checks['external_game'] = json.loads((ROOT / 'work/game-link-verification.json').read_text())
     if len(checks['newtab_workspace']['passed']) < 9 or checks['external_game']['url'] != 'https://aionendlessrun.vercel.app/' or not checks['external_game']['tls_verification']:
         raise ValueError('New-tab UX and current official game link must pass')
     (DIST / 'release-manifest.json').write_text(json.dumps(evidence, indent=2) + '\n')
-    notes = f'''Fire Axolotl 0.4.0 geliştirici önizlemesi / developer preview
+    notes = f'''Fire Axolotl 0.5.0 geliştirici önizlemesi / developer preview
 
 **Bu kararlı günlük kullanım sürümü değildir. Otomatik güncellemeler kapalıdır.**
 **Not a stable daily-use release. Automatic updates are disabled.**
 
-Aion0.4: Aion Endless Run 0.12.0 tam oyun tarayıcının içindedir (Vercel build 7967f676d171a832). Oyunu başlat’a tıkla; ilk açılışta bile internet gerekmez. Oyunun kendi menüsü, dört karakteri, ayarları ve kayıtları vardır. Gizle düğmesi kaldırıldı; Görünüm tercihi ve geri getirme seçeneği korundu. Tam ekran düğmesi var. Oyun tarayıcı verisi izni olmayan ayrı bir yerleşik bileşende çalışır ve güncellemeleri tarayıcı paketleriyle gelir.
+Aion 0.5 · Aion Endless Run 0.12.0 tam oyun tarayıcının içindedir (Vercel build 7967f676d171a832). Oyunu başlat’a tıkla; ilk açılışta bile internet gerekmez. Oyunun kendi menüsü, dört karakteri, ayarları ve kayıtları vardır. Gizle düğmesi kaldırıldı; Görünüm tercihi ve geri getirme seçeneği korundu. Tam ekran düğmesi var. Oyun tarayıcı verisi izni olmayan ayrı bir yerleşik bileşende çalışır ve güncellemeleri tarayıcı paketleriyle gelir.
 
-Önceki0.2:760px araç paneli, üç görev bölümü ve tam sekmede çalışma alanı; oturumluk metin taslağı; sağ tık konteyner/çeviri seçenekleri. Firefox'un yerel çeviri aracını açan düğme; gerçek EN→TR çeviri ve model yüklendikten sonra çevrimdışı tekrar doğrulandı. Ayrı sohbet modeli veya önceden indirilmiş çeviri modeli paketlenmez.
+Aion 0.5 yerel model motorlarını ve cihazda çeviriyi kaldırır. Seçili metin ve altyazı taslaklarını yalnızca seçtiğin HTTPS hizmetine kendin gönderebilirsin. / Local inference and offline translation have been removed. Optional HTTPS translation requires an explicit send action.
 
 Gerçek Firefox ESR {upstream} derlemesi; ayrı Fire Axolotl kimliği ve profili. Varsayılan koyu görünüm ve üst sekmeler; isteğe bağlı sol/sağ sekmeler, yerleşik Aion/uBlock Origin, konteynerler, video araçları ve yerel karakterler. Ana tarayıcı resmî 103 masaüstü dilini içerir; normal dil seçicisi, Almanca/Japonca/Arapça ve sağdan sola arayüz dahil 10 dil/yeniden başlatma senaryosu geçti. Aion araçlarının ve yeni sekme oyununun dil seçimi ayrıdır.
 

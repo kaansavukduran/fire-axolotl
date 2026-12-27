@@ -21,7 +21,18 @@
       "MoreFromMozilla": false,
       "Locked": true
     },
+    "AIControls": {
+      "Translations": {"Value": "blocked", "Locked": true},
+      "PDFAltText": {"Value": "blocked", "Locked": true},
+      "SmartTabGroups": {"Value": "blocked", "Locked": true},
+      "LinkPreviewKeyPoints": {"Value": "blocked", "Locked": true},
+      "SmartWindow": {"Value": "blocked", "Locked": true}
+    },
     "Preferences": {
+      "browser.translations.select.enable": {"Value": false, "Status": "locked"},
+      "browser.translations.quickAction.enabled": {"Value": false, "Status": "locked"},
+      "browser.tabs.groups.smart.enabled": {"Value": false, "Status": "locked"},
+      "browser.ml.enable": {"Value": false, "Status": "locked"},
       "datareporting.policy.dataSubmissionEnabled": {"Value": false, "Status": "locked"},
       "dom.private-attribution.submission.enabled": {"Value": false, "Status": "locked"},
       "browser.ping-centre.telemetry": {"Value": false, "Status": "locked"},

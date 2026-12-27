@@ -87,7 +87,7 @@
     "message": "Destination and target language"
   },
   "noProvider": {
-    "message": "No service selected. Use on-device translation above, or configure your trusted HTTPS translation service below."
+    "message": "No service selected. Choose a trusted HTTPS service to translate text."
   },
   "sendTranslation": {
     "message": "Send this text and translate"
@@ -179,8 +179,8 @@
   "translationSettings": {
     "message": "Translation"
   },
-  "nativeTranslation": {
-    "message": "Firefox’s built-in page translation is preserved and runs on-device for supported languages. Aion selected-text translation uses the optional service below."
+  "translationServiceHelp": {
+    "message": "Aion sends text to your chosen HTTPS service only when you press Send."
   },
   "targetLanguage": {
     "message": "Translation target language · depends on service support"
@@ -567,7 +567,7 @@
     "message": "Working with tab"
   },
   "noSourceTab": {
-    "message": "For page tools, open a website and click Aion. You can still open on-device translation here."
+    "message": "For page tools, open a website and click Aion."
   },
   "containerExampleTitle": {
     "message": "Two accounts on the same website"
@@ -577,33 +577,6 @@
   },
   "containerMenuHelp": {
     "message": "Right-click a link or an empty area of the page → Aion · Open in container → choose a container. A new tab opens and the original stays open."
-  },
-  "onDevice": {
-    "message": "On-device translation"
-  },
-  "localTranslationTitle": {
-    "message": "Translate text on your own device"
-  },
-  "localTranslationHelp": {
-    "message": "Firefox’s open-source translation tool runs on your device for supported languages. Language models may download on first use; once downloaded, text is not sent to a translation service."
-  },
-  "openNativeTranslation": {
-    "message": "Open on-device translator"
-  },
-  "localTranslationGuide": {
-    "message": "How do I use it?"
-  },
-  "nativeStep1": {
-    "message": "Open the translator and choose the source and target languages."
-  },
-  "nativeStep2": {
-    "message": "Type or paste your text. On first use, allow the required model download to finish."
-  },
-  "nativeStep3": {
-    "message": "To translate a whole page, use Translate page in the browser menu. It may be unavailable for unsupported languages."
-  },
-  "nativeAiScope": {
-    "message": "This is a text translator. No separate AI chat assistant or general-purpose language model is installed. Supported languages and model downloads are shown in Firefox’s tool."
   },
   "serviceTranslationTitle": {
     "message": "Translate with a service · optional"
@@ -625,9 +598,6 @@
   },
   "privateContainerUnsupported": {
     "message": "Containers are available in regular browsing windows."
-  },
-  "nativeTranslationUnavailable": {
-    "message": "The on-device translator could not open. Check Translate page in the browser menu; availability depends on supported languages."
   },
   "toolTranslation": {
     "message": "Translation"

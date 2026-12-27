@@ -57,6 +57,7 @@ async function refresh() {
   $('quality').value = UI.settings.quality;
   $('translation-target').value = UI.settings.targetLanguage;
   $('source-context').textContent = sourceHost ? `${UI.t('sourceContext')}: ${sourceHost}` : UI.t('noSourceTab');
+  $('translation-settings').hidden = !UI.settings.endpoint;
   $('translate').textContent = UI.t(UI.settings.endpoint ? 'sendTranslation' : 'setupBeforeTranslation');
 }
 async function containers() {
@@ -97,12 +98,6 @@ async function fileCues(id) {
   $('source-text').addEventListener('input', () => UI.run(saveDraft));
   $('container').addEventListener('change', () => {$('open-container').disabled = !$('container').value; UI.run(saveDraft);});
   action('expand-tools', workspace);
-  action('native-translation', () => new Promise((resolve, reject) => {
-    const done = event => {clearTimeout(timeout); event.detail?.ok ? resolve() : reject(new Error('nativeTranslationUnavailable'));};
-    const timeout = setTimeout(() => {window.removeEventListener('Aion:TranslatorReady', done); reject(new Error('nativeTranslationUnavailable'));}, 5000);
-    window.addEventListener('Aion:TranslatorReady', done, {once: true});
-    document.dispatchEvent(new CustomEvent('Aion:OpenTranslator', {bubbles: true}));
-  }));
   const setupTranslation = () => browser.tabs.create({url: browser.runtime.getURL('settings.html') + '#translation-settings'});
   action('translation-settings', setupTranslation);
   $('translation-target').addEventListener('change', () => UI.run(() => UI.save({targetLanguage: $('translation-target').value})));

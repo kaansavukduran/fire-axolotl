@@ -16,6 +16,7 @@ from selenium.webdriver.firefox.options import Options
 from selenium.webdriver.firefox.service import Service
 from selenium.webdriver.support.ui import Select, WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
+from native_no_local_ai import check_policy
 from gecko_controls import choose_option, capture_screenshot
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -178,6 +179,8 @@ try:
     assert driver.execute_script("return Services.prefs.getBoolPref('identity.fxaccounts.enabled')") is True
     assert driver.execute_script("return Services.policies.isAllowed('fxaccounts')") is True
     assert driver.execute_script("return Services.prefs.getBoolPref('browser.newtabpage.activity-stream.showSponsored')") is False
+    check_policy(driver)
+    record('Shipped policies lock local inference and model-backed tools off')
     record('Shipped privacy policy disables telemetry and sponsored content while preserving Mozilla account capability')
     uuid = driver.execute_script("return JSON.parse(Services.prefs.getStringPref('extensions.webextensions.uuids'))[arguments[0]]", addon_id)
     driver.set_context('content')
@@ -227,7 +230,20 @@ try:
     assert not driver.find_element(By.ID, 'progress-section').is_displayed()
     record('Real Firefox contextual identity creation while progress is disabled')
     driver.find_element(By.ID, 'tab-translation').click()
+    assert not driver.find_elements(By.ID, 'native-translation')
+    assert driver.execute_script('return UI.settings.endpoint') == ''
     value('source-text', 'Işık, öğrenme, özgürlük')
+    parent = driver.current_window_handle
+    previous = set(driver.window_handles)
+    driver.find_element(By.ID, 'translate').click()
+    setup = wait.until(lambda d: next(iter(set(d.window_handles) - previous), None))
+    driver.switch_to.window(setup)
+    wait.until(lambda d: d.current_url == base + 'settings.html#translation-settings')
+    assert wait.until(EC.visibility_of_element_located((By.ID, 'endpoint'))).get_attribute('value') == ''
+    driver.close()
+    driver.switch_to.window(parent)
+    assert driver.find_element(By.ID, 'source-text').get_attribute('value') == 'Işık, öğrenme, özgürlük'
+    record('Unconfigured translation opens service settings without sending or losing text')
     driver.find_element(By.ID, 'save-word').click()
     wait.until(lambda d: 'vocabulary' in d.find_element(By.ID, 'status').text.lower())
     driver.find_element(By.ID, 'save-word').click()

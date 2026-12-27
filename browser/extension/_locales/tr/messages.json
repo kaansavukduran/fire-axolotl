@@ -87,7 +87,7 @@
     "message": "Gönderim adresi ve hedef dil"
   },
   "noProvider": {
-    "message": "Hizmet seçilmedi. Cihazda çeviri aracını kullanabilir veya aşağıdan kendi güvendiğin HTTPS çeviri hizmetini ayarlayabilirsin."
+    "message": "Hizmet seçilmedi. Metni çevirmek için güvendiğin bir HTTPS hizmeti seç."
   },
   "sendTranslation": {
     "message": "Bu metni gönder ve çevir"
@@ -179,8 +179,8 @@
   "translationSettings": {
     "message": "Çeviri"
   },
-  "nativeTranslation": {
-    "message": "Firefox’un yerleşik sayfa çevirisi korunur ve desteklenen dillerde cihazda çalışır. Aion içindeki seçili metin çevirisi aşağıdaki isteğe bağlı hizmeti kullanır."
+  "translationServiceHelp": {
+    "message": "Aion metni yalnızca sen gönderdiğinde seçtiğin HTTPS hizmetine iletir."
   },
   "targetLanguage": {
     "message": "Çeviri hedef dili · hizmet desteğine bağlı"
@@ -567,7 +567,7 @@
     "message": "Üzerinde çalışılan sekme"
   },
   "noSourceTab": {
-    "message": "Sayfa araçları için önce bir web sitesi aç, sonra Aion simgesine bas. Cihazda çeviri aracını burada da açabilirsin."
+    "message": "Sayfa araçları için önce bir web sitesi aç, sonra Aion simgesine bas."
   },
   "containerExampleTitle": {
     "message": "Aynı sitede iki farklı hesap"
@@ -577,33 +577,6 @@
   },
   "containerMenuHelp": {
     "message": "Bir bağlantıya veya sayfanın boş alanına sağ tıkla → Aion · Konteyner ile aç → bir alan seç. Sayfa yeni sekmede açılır, eski sekmen korunur."
-  },
-  "onDevice": {
-    "message": "Cihazda çeviri"
-  },
-  "localTranslationTitle": {
-    "message": "İnternetteki metinleri kendi cihazında çevir"
-  },
-  "localTranslationHelp": {
-    "message": "Firefox’un açık kaynak çeviri aracı desteklenen dillerde cihazda çalışır. Dil modelleri ilk kullanımda indirilebilir; indirildikten sonra metin çeviri hizmetine gönderilmez."
-  },
-  "openNativeTranslation": {
-    "message": "Cihazda çeviri aracını aç"
-  },
-  "localTranslationGuide": {
-    "message": "Nasıl kullanılır?"
-  },
-  "nativeStep1": {
-    "message": "Aracı aç, kaynak dili ve çevirmek istediğin dili seç."
-  },
-  "nativeStep2": {
-    "message": "Metnini yaz veya yapıştır. İlk kullanımda gerekli model indirmesinin tamamlanmasını bekle."
-  },
-  "nativeStep3": {
-    "message": "Bir sayfanın tamamı için tarayıcı menüsündeki Sayfayı çevir seçeneğini kullan. Desteklenmeyen dillerde bu seçenek görünmeyebilir."
-  },
-  "nativeAiScope": {
-    "message": "Bu bir metin çeviri aracıdır. Tarayıcıya ayrıca bir sohbet yapay zekâsı veya genel amaçlı dil modeli kurulmuş değildir. Desteklenen diller ve model indirmeleri Firefox aracında gösterilir."
   },
   "serviceTranslationTitle": {
     "message": "Bir hizmetle metin çevirisi · isteğe bağlı"
@@ -625,9 +598,6 @@
   },
   "privateContainerUnsupported": {
     "message": "Konteynerler normal gezinme penceresinde kullanılabilir."
-  },
-  "nativeTranslationUnavailable": {
-    "message": "Cihazda çeviri aracı açılamadı. Tarayıcı menüsündeki Sayfayı çevir seçeneğini kontrol et; bu özellik desteklenen dillerde kullanılabilir."
   },
   "toolTranslation": {
     "message": "Çeviri"

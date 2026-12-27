@@ -1,7 +1,7 @@
 {
   "firefox": {
-    "url": "https://archive.mozilla.org/pub/firefox/releases/153.7.0esr/linux-x86_64/en-US/firefox-153.7.0esr.tar.xz",
-    "sha512": "742a3dbc5488ab50040efe6b0798aa5fbc3d22c1d0d1c142718f05dcc602aed7649d87e2159c65f44db4d26795ba3fac60c1dc22f97a5b593ab72c55583f30c3",
+    "url": "https://archive.mozilla.org/pub/firefox/releases/153.9.0esr/linux-x86_64/en-US/firefox-153.9.0esr.tar.xz",
+    "sha512": "2d135691dd43cad2fb8a901bd1f2ecfdc4bf549aa18c5993a25df91bbe9d601daf0cf5de540a83ca4e6c5459c68d179cc2fe39b4183dde4994f2c244f6031207",
     "binary": "firefox/firefox"
   },
   "geckodriver": {

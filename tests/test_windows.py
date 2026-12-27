@@ -20,7 +20,7 @@ class WindowsIdentityTests(unittest.TestCase):
         import verify_native_package
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder) / 'native.zip'
-            for names, message in [(['app/A.txt', 'app/a.txt'], 'Duplicate'), (['../outside.exe'], 'Unsafe'), (['app/file:stream'], 'Unsafe')]:
+            for names, message in [(['app/A.txt', 'app/a.txt'], 'Duplicate'), (['../outside.exe'], 'Unsafe'), (['app/file:stream'], 'Unsafe'), (['app/ONNXRuntime.dll'], 'inference'), (['app/model.gguf'], 'inference')]:
                 with zipfile.ZipFile(path, 'w') as archive:
                     for name in names:
                         archive.writestr(name, b'payload')

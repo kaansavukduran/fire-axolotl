@@ -80,13 +80,11 @@ jobs:
         run: python scripts/check_game_link.py
       - name: Real toolbar popup, workspace, container menus and two-language accessibility
         run: python tests/native_tools.py
-      - name: Real native English-Turkish inference and offline reuse after model download
-        run: python tests/native_translation.py
       - name: Sample actual default new-tab network attempts without TLS exceptions
         run: python tests/native_network.py
       - name: Uninstall while preserving profiles and default-browser choice
         run: ./scripts/windows_install.ps1 Uninstall
-      - name: Upgrade the previous153.7 Setup and verify Aion0.3.1 to0.4.0 with data preservation
+      - name: Check upgrade from Aion 0.4 with saved profile and local AI removed
         run: python tests/windows_upgrade.py
       - run: python scripts/windows_release.py assemble
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
@@ -109,8 +107,6 @@ jobs:
             work/tools-test-artifacts/
             work/newtab-test-artifacts/
             work/game-link-verification.json
-            work/translation-test-artifacts/*.json
-            work/translation-test-artifacts/*.png
             work/network-test-artifacts/results.json
             work/windows-upgrade/results.json
             work/windows-upgrade/payload.json

@@ -3,6 +3,7 @@
 import argparse
 import hashlib
 import json
+import os
 import re
 from pathlib import Path
 import shutil
@@ -149,12 +150,27 @@ def embed_ublock(source):
     return {'id': UBLOCK_PIN['id'], 'version': UBLOCK_PIN['version'], 'sha256': sha256(xpi), 'corresponding_source_sha256': sha256(corresponding_source)}
 
 
+def remove_local_ai(source):
+    """Apply only the reviewed ESR diff, including on extracted trees inside our repo."""
+    patch = ROOT / 'browser/native/no-local-ai.patch'
+    env = dict(os.environ, GIT_CEILING_DIRECTORIES=str(source.parent))
+    command = ['git', 'apply', '--no-index', '--whitespace=nowarn', str(patch)]
+    reverse = subprocess.run(command + ['--reverse', '--check'], cwd=source, env=env,
+                             stderr=subprocess.PIPE)
+    if reverse.returncode:
+        subprocess.run(command, cwd=source, env=env, check=True)
+    # Detect git treating the tree as a subdirectory and skipping patch paths.
+    if 'MLEngine.worker.mjs' in (source / 'toolkit/components/ml/jar.mn').read_text():
+        raise ValueError('Local inference resources still present in the build manifest')
+
+
 def prepare(source):
     source = Path(source).resolve()
     pinned = json.loads((ROOT / 'upstream.json').read_text())
     actual = (source / 'browser/config/version_display.txt').read_text().strip()
     if actual != pinned['version']:
         raise ValueError(f'Expected Firefox {pinned["version"]}, found {actual}; review the overlay before updating')
+    remove_local_ai(source)
     for patch_file in ['service-request-proxy.json', 'remote-app-family.json', 'windows-agent-policy.json']:
         patch = json.loads((ROOT / 'browser/native' / patch_file).read_text())
         replace_once(source / patch['file'], patch['old'], patch['new'])

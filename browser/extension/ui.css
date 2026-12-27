@@ -18,9 +18,7 @@ body.popup[data-workspace=true]{width:auto;max-width:76rem;margin:auto}
 .tool-tabs button{flex:1;background:var(--surface);color:var(--ink)}
 .tool-tabs button[aria-selected=true]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
 .source-context{padding:.5rem 1.25rem;margin:0;font-size:.85em}
-.translation-native{padding:1rem;border:1px solid var(--line);border-radius:.75rem;background:var(--bg);margin:.75rem 0 1.5rem}
 .popup h3{font-size:1.05em;margin:.75rem 0}.popup ol{padding-inline-start:1.5rem}.popup li{margin:.5rem 0}
 .tool-footer{border-top:1px solid var(--line)}.tool-footer .row{justify-content:space-between}
 .popup #status{position:static;margin:.5rem 1.25rem 0;max-height:8rem}
 @media(max-width:480px){.tool-tabs{gap:.3rem;padding:.5rem}.tool-tabs button{padding:.5rem .3rem}.popup header{padding:1rem}.popup header>button{width:100%}}
-@media(min-width:1024px){.popup[data-workspace=true] #panel-translation{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;align-items:start}.popup[data-workspace=true] #panel-translation>h2{grid-column:1/-1}.popup[data-workspace=true] .translation-native{margin:0}.popup[data-workspace=true] .translation-service>h3{margin-top:0}}
