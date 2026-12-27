@@ -36,7 +36,7 @@ if not NATIVE:
     (runtime_copy / 'distribution').mkdir(exist_ok=True)
     shutil.copyfile(ROOT / 'browser/policies.json', runtime_copy / 'distribution/policies.json')
     stage(runtime_copy / 'distribution', fixture=True)
-    pref = runtime_copy / 'defaults/pref/z-fire-axolotl.js'
+    pref = runtime_copy / 'browser/defaults/preferences/fire-axolotl.js'
     pref.parent.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(ROOT / 'browser/preferences/fire-axolotl.js', pref)
 options.binary_location = str(runtime_copy / original_binary.name)

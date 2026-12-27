@@ -39,6 +39,7 @@ def check_toolbar(driver, record, artifacts):
         return Object.fromEntries(['TabsToolbar','nav-bar'].map(area=>[area,ui.getWidgetIdsInArea(area)]));
     """)
     print(actual, flush=True)
+    print(driver.execute_script("""return Services.prefs.getDefaultBranch("").getStringPref("browser.uiCustomization.state","missing")"""), flush=True)
     for area, items in defaults.items():
         assert [i for i in actual[area] if i in items] == items, area
         for item in items:
