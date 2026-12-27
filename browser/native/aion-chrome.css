@@ -21,3 +21,43 @@
 :root[data-aion-font] :is(toolbarbutton, button, label, description, menu, menuitem, menulist, input, select, textarea, .tab-text, .urlbar-input, .searchbar-textbox) {
   font-family: var(--aion-ui-font) !important;
 }
+
+/* Only dress the stock dark theme. Preserve private-window cues and user themes. */
+@media (forced-colors: none) {
+  :root[data-axolotl-dark]:not([privatebrowsingmode]) #navigator-toolbox {
+    background: linear-gradient(105deg, #302d49, #35293e 51%, #452927) !important;
+    --toolbar-color: #e2deee;
+    --toolbar-field-color: #e8e5f4;
+    --toolbar-field-background-color: #15132094;
+    --toolbar-field-border-color: #ffffff22;
+    --toolbar-field-focus-background-color: #211e2d;
+    --tab-border-radius: 16px;
+    --urlbar-icon-border-radius: 12px;
+    color: var(--toolbar-color);
+  }
+  :root[data-axolotl-dark]:not([privatebrowsingmode]) #TabsToolbar {
+    background: transparent !important;
+    color: #ebe7f7 !important;
+  }
+  :root[data-axolotl-dark]:not([privatebrowsingmode]) #nav-bar {
+    background: #0e0b1973 !important;
+    border-top: 1px solid #ffffff0c !important;
+  }
+  :root[data-axolotl-dark]:not([privatebrowsingmode]) #TabsToolbar .tab-background {
+    border-radius: 18px !important;
+    background-color: #d7c7ff16;
+  }
+  :root[data-axolotl-dark]:not([privatebrowsingmode]) #TabsToolbar .tab-background:is([selected],[multiselected]) {
+    background: linear-gradient(#17151e, #17151e) padding-box,
+                linear-gradient(105deg, #ddd4ff, #e3a2c4, #ffa060) border-box !important;
+    border: 1.5px solid transparent !important;
+    outline: none !important;
+    box-shadow: none !important;
+  }
+  :root[data-axolotl-dark]:not([privatebrowsingmode]) #nav-bar :is(#urlbar:not([open]) .urlbar-background, #searchbar:not([open]), #urlbar:not([open]) #urlbar-background) {
+    border-radius: 18px !important;
+  }
+  @media (min-width: 1200px) {
+    :root[data-axolotl-dark] #nav-bar #search-container {width: clamp(210px, 14vw, 320px);}
+  }
+}

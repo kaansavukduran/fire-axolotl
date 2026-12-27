@@ -1,21 +1,21 @@
 # SPDX-License-Identifier: MPL-2.0
 """Apply an inspectable overlay to the reviewed Firefox source tree."""
 import argparse
-import hashlib
 import json
+import os
 import re
 from pathlib import Path
 import shutil
 import subprocess
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from package_extension import package
+from desktop_addons import stage, ADDONS
 from fetch_components import fetch_all, PIN as UBLOCK_PIN, CACHE as COMPONENT_CACHE, sha256
 from localization import embed as embed_localizations
 from bundled_game import prepare as prepare_bundled_game
 
 ROOT = Path(__file__).resolve().parents[1]
-MARKER = '# Fire Axolotl built-in companion\nDIRS += ["aion"]\n'
+OLD_COMPANION = '# Fire Axolotl built-in companion\nDIRS += ["aion"]\n'
 
 
 def replace_once(path, old, new):
@@ -149,31 +149,33 @@ def embed_ublock(source):
     return {'id': UBLOCK_PIN['id'], 'version': UBLOCK_PIN['version'], 'sha256': sha256(xpi), 'corresponding_source_sha256': sha256(corresponding_source)}
 
 
+def remove_local_ai(source):
+    """Apply only the reviewed ESR diff, including on extracted trees inside our repo."""
+    patch = ROOT / 'browser/native/no-local-ai.patch'
+    env = dict(os.environ, GIT_CEILING_DIRECTORIES=str(source.parent))
+    command = ['git', 'apply', '--no-index', '--whitespace=nowarn', str(patch)]
+    reverse = subprocess.run(command + ['--reverse', '--check'], cwd=source, env=env,
+                             stderr=subprocess.PIPE)
+    if reverse.returncode:
+        subprocess.run(command, cwd=source, env=env, check=True)
+    # Detect git treating the tree as a subdirectory and skipping patch paths.
+    if 'MLEngine.worker.mjs' in (source / 'toolkit/components/ml/jar.mn').read_text():
+        raise ValueError('Local inference resources still present in the build manifest')
+
+
 def prepare(source):
     source = Path(source).resolve()
     pinned = json.loads((ROOT / 'upstream.json').read_text())
     actual = (source / 'browser/config/version_display.txt').read_text().strip()
     if actual != pinned['version']:
         raise ValueError(f'Expected Firefox {pinned["version"]}, found {actual}; review the overlay before updating')
+    remove_local_ai(source)
     for patch_file in ['service-request-proxy.json', 'remote-app-family.json', 'windows-agent-policy.json']:
         patch = json.loads((ROOT / 'browser/native' / patch_file).read_text())
         replace_once(source / patch['file'], patch['old'], patch['new'])
-    extension_dir = source / 'browser/extensions/aion'
-    extension_dir.mkdir(exist_ok=True)
-    package(extension_dir / 'aion@fire-axolotl.browser.xpi')
-    shutil.copytree(ROOT / 'browser/extension', extension_dir / 'addon', dirs_exist_ok=True)
-    (extension_dir / 'moz.build').write_text('JAR_MANIFESTS += ["jar.mn"]\n')
-    jar = ['browser.jar:']
-    for item in sorted((ROOT / 'browser/extension').iterdir()):
-        if item.is_dir():
-            jar.append(f'  builtin-addons/aion/{item.name}/ (addon/{item.name}/**)')
-        else:
-            jar.append(f'  builtin-addons/aion/{item.name} (addon/{item.name})')
-    (extension_dir / 'jar.mn').write_text('\n'.join(jar) + '\n')
     extensions = source / 'browser/extensions/moz.build'
-    text = extensions.read_text()
-    if MARKER not in text:
-        extensions.write_text(text + '\n' + MARKER)
+    if OLD_COMPANION in extensions.read_text():
+        extensions.write_text(extensions.read_text().replace(OLD_COMPANION, ''))
 
     branding = source / 'browser/branding/fireaxolotl'
     if branding.exists():
@@ -221,7 +223,7 @@ def prepare(source):
     prefs = source / 'browser/components/preferences'
     shutil.copyfile(ROOT / 'browser/native/aion-layout.js', prefs / 'aion-layout.js')
     for locale in ['tr', 'en']:
-        shutil.copyfile(ROOT / f'browser/extension/_locales/{locale}/messages.json', prefs / f'aion-{locale}.json')
+        shutil.copyfile(ROOT / f'browser/native/aion-{locale}.json', prefs / f'aion-{locale}.json')
     replace_once(prefs / 'jar.mn', '   content/browser/preferences/main.js\n', '   content/browser/preferences/main.js\n   content/browser/preferences/aion-layout.js\n   content/browser/preferences/aion-en.json\n   content/browser/preferences/aion-tr.json\n')
     # main.inc is an inert General-pane template in redesigned preferences.
     # Put our independently categorized group outside that legacy template.
@@ -232,7 +234,7 @@ def prepare(source):
     for filename in ['aion-chrome.js', 'aion-chrome.css']:
         shutil.copyfile(ROOT / 'browser/native' / filename, base / 'content' / filename)
     shutil.copytree(ROOT / 'browser/native/aion-runner', base / 'content/aion-runner', dirs_exist_ok=True)
-    shutil.copytree(ROOT / 'browser/extension/fonts', base / 'content/aion-fonts', dirs_exist_ok=True)
+    shutil.copytree(ROOT / 'browser/native/fonts', base / 'content/aion-fonts', dirs_exist_ok=True)
     entries = '\n'.join(['        content/browser/aion-chrome.js (content/aion-chrome.js)', '        content/browser/aion-chrome.css (content/aion-chrome.css)', '        content/browser/aion-fonts/ (content/aion-fonts/**)'])
     replace_once(base / 'jar.mn', 'browser.jar:\n', 'browser.jar:\n' + entries + '\n')
     runner_anchor = '        content/browser/aion-fonts/ (content/aion-fonts/**)\n'
@@ -257,10 +259,14 @@ def prepare(source):
     package_rule = '\n; Fire Axolotl policy and corresponding component source\n@RESPATH@/distribution/policies.json\n@RESPATH@/distribution/sources/*\n'
     if package_rule not in package_manifest.read_text():
         package_manifest.write_text(package_manifest.read_text() + package_rule)
+    extension_rule = '@RESPATH@/distribution/extensions/*\n'
+    if extension_rule not in package_manifest.read_text():
+        package_manifest.write_text(package_manifest.read_text() + extension_rule)
+    stage(distribution)
     localizations = embed_localizations(source, branding / 'locales/en-US')
     prepare_bundled_game(source)
     ublock = embed_ublock(source)
-    receipt = {'upstream': pinned, 'overlay_commit': subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip(), 'overlay_dirty': bool(subprocess.check_output(['git', 'status', '--porcelain'], cwd=ROOT, text=True).strip()), 'companion_sha256': hashlib.sha256((extension_dir / 'aion@fire-axolotl.browser.xpi').read_bytes()).hexdigest(), 'components': {'ublock-origin': ublock}, 'status': 'source-prepared-not-built'}
+    receipt = {'upstream': pinned, 'overlay_commit': subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip(), 'overlay_dirty': bool(subprocess.check_output(['git', 'status', '--porcelain'], cwd=ROOT, text=True).strip()), 'addons': ADDONS, 'components': {'ublock-origin': ublock}, 'status': 'source-prepared-not-built'}
     receipt['localizations'] = localizations
     (source / 'fire-axolotl-build.json').write_text(json.dumps(receipt, indent=2) + '\n')
     print(f'Prepared {source}; this is not a compiled browser')

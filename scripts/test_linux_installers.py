@@ -42,7 +42,7 @@ def test(image, deb):
         subprocess.run(['dpkg-deb', '--extract', str(deb), str(debroot)], check=True)
         if manifest(debroot / 'usr/lib/fire-axolotl-preview') != expected:
             raise ValueError('Debian payload differs from the verified native package')
-    report = {'passed': ['AppImage --version executes the expected native browser', 'Normal AppImage entry point renders Turkish Aion settings in a real browser window', 'Aion and uBO start as active built-ins through AppImage', 'Extracted AppImage and Debian payloads match the verified native files'], 'limits': 'FUSE-free AppImage runtime path tested; .deb installation and native smoke are separate CI steps.'}
+    report = {'passed': ['AppImage --version executes the expected native browser', 'Normal AppImage entry point renders native tab settings in a real browser window', 'All five add-ons are active through AppImage', 'Extracted AppImage and Debian payloads match the verified native files'], 'limits': 'FUSE-free AppImage runtime path tested; .deb installation and native smoke are separate CI steps.'}
     (artifacts / 'results.json').write_text(json.dumps(report, indent=2) + '\n')
     print(json.dumps(report, indent=2))
 
@@ -71,19 +71,14 @@ def launch_image(image, profile, artifacts, environment):
             driver.set_context('chrome')
             if driver.execute_script('return Services.appinfo.ID;') != '{75450dd9-387d-4289-8b23-7ad6609fa530}':
                 raise ValueError('AppImage opened a different browser')
-            for identity in ['aion@fire-axolotl.browser', 'uBlock0@raymondhill.net']:
-                addon = driver.execute_async_script('ChromeUtils.importESModule("resource://gre/modules/AddonManager.sys.mjs").AddonManager.getAddonByID(arguments[0]).then(a=>arguments[1](a?{isBuiltin:a.isBuiltin,isActive:a.isActive}:null));', identity)
-                if not addon or not addon['isBuiltin'] or not addon['isActive']:
-                    raise ValueError(f'AppImage did not activate {identity}: {addon}')
-            uuid = driver.execute_script('return JSON.parse(Services.prefs.getStringPref("extensions.webextensions.uuids"))["aion@fire-axolotl.browser"];')
+            import sys as system
+            system.path.insert(0, str(ROOT / 'tests'))
+            from desktop_checks import check_addons
+            check_addons(driver, print)
+            redesigned = driver.execute_script('return Services.prefs.getBoolPref("browser.settings-redesign.enabled",false);')
             driver.set_context('content')
-            wait.until(lambda d: d.window_handles)
-            driver.switch_to.window(driver.window_handles[-1])
-            driver.switch_to.new_window('tab')
-            driver.get(f'moz-extension://{uuid}/settings.html')
-            wait.until(lambda d: d.find_element(By.ID, 'language').is_displayed())
-            Select(driver.find_element(By.ID, 'language')).select_by_value('tr')
-            wait.until(lambda d: d.find_element(By.TAG_NAME, 'h1').text == 'Ayarlar')
+            driver.get('about:preferences#' + ('appearance' if redesigned else 'general'))
+            wait.until(lambda d: d.find_element(By.ID, 'aion-tab-position').is_displayed())
             driver.set_context('chrome')
             driver.save_screenshot(str(artifacts / 'appimage-native-settings.png'))
         finally:

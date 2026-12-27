@@ -6,7 +6,13 @@ Kaynak indirme betiği SHA-512 doğrulaması yapar ve dolu hedef dizine çıkart
 
 The source fetcher verifies SHA-512 and refuses non-empty destinations. Review source changes and checksums on every upstream update. A daily Actions job fails when the ESR pin becomes stale; it does not automatically patch or guarantee immediate maintenance.
 
-## Güncel paketler · 2026-11-10
+## 0.6 kaynak derlemesi
+
+ESR 153.9.0esr için temiz kaynak ve nesne dizini kullan. `browser/native/no-local-ai.patch` ONNX ve llama.cpp için derleme girdilerini, WebIDL bağlantılarını, model çalıştıran işçileri ve Bergamot çeviri motorunu çıkarır. Ortak Firefox modüllerinin kullandığı arayüzler korunur. Motor oluşturma ve model indirme çağrıları reddedilir. `AIControls` ve kilitli tercihler, eski profillerde de ilgili araçları kapatır. Kullanıcının profil dosyaları silinmez.
+
+Kaynak hazırlığı için Git gerekir. ESR güncellemelerinde yamayı yeni arşivle iki kez dene. `tests/native_no_local_ai.py` kontrolleri derlenen tarayıcıda, kurulumda ve Windows yükseltmesinde çalışır. 0.4 yayın kayıtları tarihsel derlemelere aittir. Yeni bir dağıtım için önce güncel motoru derle ve doğrula.
+
+## Önceki paketler · 2026-11-10
 
 ESR 153.7.0esr Windows x64 ve Linux x86_64 önizlemeleri yayımlandı. [Windows doğrulama/yayın](https://github.com/kaansavukduran/fire-axolotl/actions/runs/42849921106), [Linux doğrulama/yayın](https://github.com/kaansavukduran/fire-axolotl/actions/runs/42849928004). Motor kaynakları ayrı tam arşivlerle; 102 özgün ek dil, katalog, MPL ve türetme betikleri `fire-axolotl-localization-source.zip` ile birlikte sunulur. Ana tarayıcıda 103 dil vardır. Güncel indirmeler [README](../README.md) içindedir; aşağıdaki ilk aktarım bölümü tarihseldir.
 
@@ -15,7 +21,7 @@ ESR 153.7.0esr Windows x64 ve Linux x86_64 önizlemeleri yayımlandı. [Windows 
 `scripts/prepare_source.py`:
 
 1. Beklenen `version_display.txt` sürümünü doğrular. / Verifies the expected version.
-2. Aion ve doğrulanmış uBlock Origin modüllerini `builtin-addons` kaynaklarına ekler; uBO'nun tam ilgili kaynaklarını dağıtım dizinine koyar. / Adds Aion and verified uBO through the native registry and ships uBO's corresponding source.
+2. uBlock Origin ve oyunu yerleşik modül olarak ekler. Firefox dağıtım dizinine üç imzalı eklentiyi ve ilgili kaynakları yerleştirir. Global Speed için Mozilla kurulum ilkesi kullanılır. [Paketler](ADDONS.md)
 3. Unofficial markalamadan bağımsız Fire Axolotl varlıklarını üretir; Mozilla kaynak telif bildirimlerini korur. / Creates independent branding while retaining upstream source notices.
 4. Ayrı uygulama kimliği, adı, profil yolu ve uzak süreç adı kullanır. / Uses a separate app identity, profile path and remoting name.
 5. Yeni ayarlar düzeninde Ayarlar → Görünüm, eski düzende Genel bölümüne sekme, font, site rengi ve araç çubuğu kontrollerini ekler. / Adds controls to Appearance in redesigned settings, General in legacy settings.

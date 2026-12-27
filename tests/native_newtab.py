@@ -27,7 +27,8 @@ server=http.server.ThreadingHTTPServer(('127.0.0.1',0),Fixture)
 threading.Thread(target=server.serve_forever,daemon=True).start()
 url=f'http://127.0.0.1:{server.server_port}/'
 options=Options();options.binary_location=os.environ['AION_NATIVE_BINARY'];options.add_argument('-headless');options.add_argument('-profile');options.add_argument(profile.name)
-options.accept_insecure_certs=False;options.set_preference('remote.prefs.recommended',False);options.set_preference('browser.shell.checkDefaultBrowser',False)
+options.accept_insecure_certs=False;options.set_preference('extensions.installDistroAddons', True)  # Undo geckodriver's test-only override.
+options.set_preference('remote.prefs.recommended',False);options.set_preference('browser.shell.checkDefaultBrowser',False)
 managed = os.environ.get('AION_MANAGED_TLS_PROXY') == '1'
 if managed:
     # Trust only the executor-supplied inspection CA in this synthetic profile.
@@ -47,10 +48,10 @@ def content():driver.set_context('content')
 def newtab():
     content();driver.get('about:newtab');wait.until(lambda d:d.find_elements(By.ID,'fireaxolotl-newtab-tools'))
 def temporary():
-    content();before=set(driver.window_handles);native();driver.find_element(By.ID,'aion-new-temporary-tab').click();content()
+    content();before=set(driver.window_handles);native();driver.find_element(By.ID,'_c607c8df-14a7-4f28-894f-29e8722976af_-BAP').click();content()
     try:handle=wait.until(lambda d:next((h for h in d.window_handles if h not in before),None))
     except Exception:
-        native();(OUT/'temporary-debug.json').write_text(json.dumps(driver.execute_script('return {ids:Services.prefs.getStringPref("fireaxolotl.temporaryTabs.ids","[]"),tabs:[...gBrowser.tabs].map(t=>({id:t.getAttribute("usercontextid"),url:t.linkedBrowser.currentURI.spec})),button:document.getElementById("aion-new-temporary-tab").outerHTML,messages:Services.console.getMessageArray().filter(x=>String(x.message).includes("toolbar.sys")).map(x=>x.message)};'),indent=2));driver.save_screenshot(str(OUT/'temporary-failure.png'));raise
+        native();(OUT/'temporary-debug.json').write_text(json.dumps(driver.execute_script('return {ids:Services.prefs.getStringPref("fireaxolotl.temporaryTabs.ids","[]"),tabs:[...gBrowser.tabs].map(t=>({id:t.getAttribute("usercontextid"),url:t.linkedBrowser.currentURI.spec})),button:document.getElementById("_c607c8df-14a7-4f28-894f-29e8722976af_-BAP").outerHTML,messages:Services.console.getMessageArray().filter(x=>String(x.message).includes("toolbar.sys")).map(x=>x.message)};'),indent=2));driver.save_screenshot(str(OUT/'temporary-failure.png'));raise
     driver.switch_to.window(handle)
     native();identity=int(driver.execute_script('return gBrowser.selectedTab.getAttribute("usercontextid");'))
     content();driver.get(url);return handle,identity
@@ -58,9 +59,9 @@ def temporary():
 driver=None
 try:
     driver=launch();wait=WebDriverWait(driver,30);driver.set_window_size(1440,1050);newtab();source=driver.current_window_handle
-    native();wait.until(lambda d:d.find_elements(By.ID,'aion-new-temporary-tab'))
-    assert driver.execute_script('return !Services.prefs.getBoolPref("sidebar.verticalTabs") && CustomizableUI.getWidgetIdsInArea("nav-bar").includes("search-container") && Services.prefs.getStringPref("browser.toolbars.bookmarks.visibility")==="always";')
-    record('Fresh profile has top tabs, separate search, bookmarks and a movable temporary-tab toolbar button')
+    native();wait.until(lambda d:d.find_elements(By.ID,'_c607c8df-14a7-4f28-894f-29e8722976af_-BAP'))
+    assert driver.execute_script('return !Services.prefs.getBoolPref("sidebar.verticalTabs") && CustomizableUI.getWidgetIdsInArea("nav-bar").includes("search-container") && Services.prefs.getStringPref("browser.toolbars.bookmarks.visibility")==="never";')
+    record('Fresh profile has top tabs, separate search, hidden bookmarks toolbar and a movable temporary-tab toolbar button')
     content();assert driver.execute_script('return document.body.dataset.aionWallpaper==="true" && getComputedStyle(document.body).backgroundImage.includes("aion-wallpaper.png");')
     native();driver.save_screenshot(str(OUT/'newtab-wallpaper.png'));content()
     record('Native new tab loads the packaged Aion wallpaper without a remote wallpaper request')
@@ -83,10 +84,10 @@ try:
     record('Two real toolbar clicks create different temporary cookie stores while the original login stays intact')
     native();permanent=driver.execute_script('return ContextualIdentityService.create("Permanent fixture","circle","blue").userContextId;')
     content();driver.switch_to.window(first);driver.close();driver.switch_to.window(second);native()
-    wait.until(lambda d:d.execute_script('return !ContextualIdentityService.getPublicIdentityFromId(arguments[0]);',first_id))
+    WebDriverWait(driver, 65).until(lambda d:d.execute_script('return !ContextualIdentityService.getPublicIdentityFromId(arguments[0]);',first_id))
     assert driver.execute_script('return !!ContextualIdentityService.getPublicIdentityFromId(arguments[0]) && !!ContextualIdentityService.getPublicIdentityFromId(arguments[1]);',second_id,permanent)
     content();driver.close();driver.switch_to.window(source);native()
-    wait.until(lambda d:d.execute_script('return !ContextualIdentityService.getPublicIdentityFromId(arguments[0]);',second_id))
+    WebDriverWait(driver, 65).until(lambda d:d.execute_script('return !ContextualIdentityService.getPublicIdentityFromId(arguments[0]);',second_id))
     assert driver.execute_script('return !!ContextualIdentityService.getPublicIdentityFromId(arguments[0]);',permanent)
     record('Last-tab cleanup removes only the relevant owned temporary identity and preserves other temporary and permanent identities')
     redesigned=driver.execute_script('return Services.prefs.getBoolPref("browser.settings-redesign.enabled",false);')
@@ -104,7 +105,7 @@ try:
     record('New-tab game links and restore controls fit a narrow browser window')
     driver.execute_script('CustomizableUI.removeWidgetFromArea("search-container");Services.prefs.setBoolPref("sidebar.verticalTabs",true);Services.prefs.setStringPref("browser.toolbars.bookmarks.visibility","never");')
     driver.quit();driver=None
-    driver=launch();wait=WebDriverWait(driver,30);newtab();native();wait.until(lambda d:d.find_elements(By.ID,'aion-new-temporary-tab'))
+    driver=launch();wait=WebDriverWait(driver,30);newtab();native();wait.until(lambda d:d.find_elements(By.ID,'_c607c8df-14a7-4f28-894f-29e8722976af_-BAP'))
     assert driver.execute_script('return Services.prefs.getBoolPref("sidebar.verticalTabs") && !CustomizableUI.getWidgetIdsInArea("nav-bar").includes("search-container") && Services.prefs.getStringPref("browser.toolbars.bookmarks.visibility")==="never" && !Services.prefs.getBoolPref("fireaxolotl.newtab.wallpaper");')
     record('A real process restart preserves customized tabs, removed search, hidden bookmarks and wallpaper choice')
 finally:

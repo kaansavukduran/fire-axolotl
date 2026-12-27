@@ -1,0 +1,10 @@
+{
+  "manifest_version": 3,
+  "name": "Fire Axolotl Export",
+  "version": "1.0.0",
+  "description": "Save a local copy of normal browser windows and bookmarks for Fire Axolotl.",
+  "permissions": ["tabs", "bookmarks"],
+  "incognito": "not_allowed",
+  "action": {"default_popup": "export.html"},
+  "content_security_policy": {"extension_pages": "script-src 'self'; object-src 'none'; connect-src 'none'"}
+}

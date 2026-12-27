@@ -2,12 +2,14 @@
 (() => {
   'use strict';
   if (globalThis.AionChrome) return;
+  const theme = 'extensions.activeThemeID';
   const preference = 'fireaxolotl.ui.font';
   const fonts = {opendyslexic: 'OpenDyslexic,system-ui,sans-serif', lexend: 'Lexend,system-ui,sans-serif', sans: 'Arial,Helvetica,sans-serif', serif: 'Georgia,serif'};
   const controller = {
     observe() {
       const font = Services.prefs.getStringPref(preference, 'system');
       const root = document.documentElement;
+      root.toggleAttribute('data-axolotl-dark', Services.prefs.getStringPref(theme, '') === 'firefox-compact-dark@mozilla.org');
       if (Object.hasOwn(fonts, font)) {
         root.dataset.aionFont = font;
         root.style.setProperty('--aion-ui-font', fonts[font]);
@@ -32,12 +34,11 @@
         window.addEventListener('unload', () => {try {Services.obs.removeObserver(ready, 'browser-delayed-startup-finished');} catch {}}, {once:true});
       }
       Services.prefs.addObserver(preference, controller);
+      Services.prefs.addObserver(theme, controller);
       controller.observe();
       try {ChromeUtils.importESModule('chrome://browser/content/aion-runner/AionRunnerParent.sys.mjs').register();}
       catch (error) {console.error('Aion runner registration failed', error);}
-      try {ChromeUtils.importESModule('chrome://browser/content/aion-runner/AionToolsParent.sys.mjs').register();}
-      catch (error) {console.error('Aion tools registration failed', error);}
-      window.addEventListener('unload', () => Services.prefs.removeObserver(preference, controller), {once: true});
+      window.addEventListener('unload', () => {Services.prefs.removeObserver(preference, controller); Services.prefs.removeObserver(theme, controller);}, {once: true});
     }
   };
   globalThis.AionChrome = controller;

@@ -1,19 +1,19 @@
 {
   "ublock-origin": {
-    "version": "1.76.0",
+    "version": "1.78.2",
     "id": "uBlock0@raymondhill.net",
     "license": "GPL-3.0-or-later",
-    "url": "https://github.com/gorhill/uBlock/releases/download/1.76.0/uBlock0_1.76.0.firefox.signed.xpi",
-    "sha256": "6f20ff6749193599548770539103069c20948dfcd3e61c3089a67da7bfc3be39",
+    "url": "https://github.com/gorhill/uBlock/releases/download/1.78.2/uBlock0_1.78.2.firefox.signed.xpi",
+    "sha256": "8e2ab7a53250b3543318fe5bf98c5017333296b5d24d6070add67142818d10fe",
     "sources": {
-      "uBlock": {"url": "https://github.com/gorhill/uBlock.git", "commit": "aa9236cb351e369cbb68113dbe8175b87f3cd134"},
-      "uAssets/main": {"url": "https://github.com/uBlockOrigin/uAssets.git", "commit": "4c19477447674abcde789b072c2b318bdda91b87"},
-      "uAssets/prod": {"url": "https://github.com/uBlockOrigin/uAssets.git", "commit": "18f95f8e3a5bf667633766c31ad2d103a2051840"}
+      "uBlock": {"url": "https://github.com/gorhill/uBlock.git", "commit": "6e0acf8de00de87d8982f14ae58a4fdcab258b19"},
+      "uAssets/main": {"url": "https://github.com/uBlockOrigin/uAssets.git", "commit": "4d810fcd4f59de81d5dc7c39b74b14702f75b464"},
+      "uAssets/prod": {"url": "https://github.com/uBlockOrigin/uAssets.git", "commit": "a8df3cc122da6bf9bcb6fe86b43bc30ad22bee9f"}
     },
     "submodules": {
-      "platform/mv3/extension/lib/codemirror/codemirror-ubol": "a9762d064abb81c24a83de7f36507b7c0f2cbb70",
+      "platform/mv3/extension/lib/codemirror/codemirror-ubol": "b270fb6299980d898856ead2b03bc5f52788f00e",
       "platform/mv3/extension/lib/s14e-serializer": "1f028eb315c14bb11f23f0ef6c4bf6c339d3b0b1",
-      "publish-extension": "e45c4c9b9deff033ceabf5b6717967ebca2dce67"
+      "publish-extension": "9f60f73580e593dfa2172fc68c942b995b328bce"
     }
   }
 }

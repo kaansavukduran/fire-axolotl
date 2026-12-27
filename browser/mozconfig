@@ -5,6 +5,7 @@ ac_add_options --enable-release
 ac_add_options --disable-debug
 ac_add_options --disable-debug-symbols
 ac_add_options --disable-tests
+ac_add_options --without-onnx-runtime
 ac_add_options --with-app-name=fire-axolotl
 ac_add_options --with-app-basename=FireAxolotl
 ac_add_options MOZ_APP_REMOTINGNAME=fire-axolotl

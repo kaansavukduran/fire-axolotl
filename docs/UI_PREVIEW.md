@@ -46,11 +46,7 @@ Araç çubuğundaki Aion paneli 760 piksele kadar açılır. **Geniş ekranda a�
 
 ![Aion 0.2 Türkçe geniş çalışma alanı](screenshots/02-local-workspace-tr.png)
 
-## Cihazda çeviri
-
-**Aion → Çeviri → Cihazda çeviri aracını aç** yerel Firefox çeviri sayfasına gider. Desteklenen dillerin modelleri ilk kullanımda indirilir; ayrı sohbet modeli kurulu değildir. Aşağıdaki “Good morning → Günaydın” sonucu, ilk model indirmesi ve başka bir metnin çevirisi sonrasında tarayıcı çevrimdışına alınarak elde edildi.
-
-![İnternet kapalıyken yeni metnin yerel çevirisi](screenshots/02-local-translation-offline.png)
+**Arşiv notu** · 0.2 ekran görüntülerindeki cihazda çeviri bölümü 0.5 sürümünde kaldırıldı.
 
 ## Büyük yazı ve dar pencere
 

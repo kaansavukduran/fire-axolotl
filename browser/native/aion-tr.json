@@ -1,0 +1,128 @@
+{
+  "light": {
+    "message": "Açık"
+  },
+  "dark": {
+    "message": "Koyu"
+  },
+  "systemFont": {
+    "message": "Sistem yazı tipi"
+  },
+  "saved": {
+    "message": "Kaydedildi."
+  },
+  "tabLayout": {
+    "message": "Sekme yerleşimi"
+  },
+  "tabLayoutHelp": {
+    "message": "Sekmeler üstte, solda veya sağda olabilir. Seçimin bu profilde saklanır ve açık pencerelere uygulanır."
+  },
+  "tabPosition": {
+    "message": "Sekmelerin konumu"
+  },
+  "tabsTop": {
+    "message": "Üstte"
+  },
+  "tabsLeft": {
+    "message": "Solda"
+  },
+  "tabsRight": {
+    "message": "Sağda"
+  },
+  "customizeToolbar": {
+    "message": "Araç çubuğunu özelleştir"
+  },
+  "customizationHelp": {
+    "message": "Önerilen düzen sekmeleri üste alır, ekran görüntüsü ve yakınlaştırma düğmelerini ekler ve yer imleri çubuğunu gizler. Sayfa yakınlaştırması değişmez."
+  },
+  "websiteTheme": {
+    "message": "Sitelerin alacağı renk tercihi"
+  },
+  "websiteThemeAuto": {
+    "message": "Tarayıcı temasını takip et · site tasarımı korunur"
+  },
+  "websiteThemeHelp": {
+    "message": "Sitelerin kendi renklerine veya kaydettiğin tema seçimine müdahale edilmez. Yalnızca tarayıcının renk tercihini soran siteler bu seçimi alır. Varsayılan koyu tarayıcıda bu tercih koyudur. Sayfalar zorla karartılmaz."
+  },
+  "browserFont": {
+    "message": "Tarayıcı arayüzü yazı tipi"
+  },
+  "browserFontHelp": {
+    "message": "Yazı tipi araç çubuklarına, sekmelere ve ayarlara uygulanır. Sitelerin yazı tipi korunur."
+  },
+  "newtabGame": {
+    "message": "Yeni sekmede Aion Endless Run"
+  },
+  "newtabGameHelp": {
+    "message": "Tam oyun tarayıcıya dahildir. Başlat düğmesine tıkladığında çevrimdışı açılır."
+  },
+  "applyToolbarLayout": {
+    "message": "Önerilen üst düzeni uygula"
+  },
+  "newtabWallpaper": {
+    "message": "Yeni sekmede Aion arka planını göster"
+  },
+  "newtabGameSettings": {
+    "message": "Dil, ses, hareket ve oyun kayıtları için oyunun kendi Ayarlar menüsünü kullan."
+  },
+  "importTitle": {
+    "message": "Sekmeleri ve yer imlerini aktar"
+  },
+  "importHelp": {
+    "message": "Son kaydedilen oturumdaki web sayfalarını yeni pencerelerde açar. Gizli pencereler, tarayıcı içi sayfalar, çerezler ve parolalar aktarılmaz. Açık tarayıcıdaki en son değişiklikler henüz kaydedilmemiş olabilir."
+  },
+  "importSource": {
+    "message": "Kaynak"
+  },
+  "importChoose": {
+    "message": "Tarayıcı seç"
+  },
+  "importFile": {
+    "message": "Sekme ve yer imi dosyası (.json)"
+  },
+  "importProfile": {
+    "message": "Profil veya dosya"
+  },
+  "importBrowse": {
+    "message": "Profil klasörü veya aktarım dosyası seç"
+  },
+  "importTabs": {
+    "message": "Pencereler ve açık sekmeler"
+  },
+  "importBookmarks": {
+    "message": "Yer imleri ve klasörler"
+  },
+  "importPreview": {
+    "message": "Önizle"
+  },
+  "importRun": {
+    "message": "İçe aktar"
+  },
+  "importWait": {
+    "message": "Hazırlanıyor…"
+  },
+  "importError": {
+    "message": "Kaynak okunamadı. Profil klasörünü veya aktarım dosyasını kontrol et."
+  },
+  "importPartial": {
+    "message": "Aktarım yarıda kaldı. Yeniden denemeden önce eklenen sekmeleri ve yer imlerini kontrol et."
+  },
+  "importMissing": {
+    "message": "Profil bulunamadı. Profil klasörünü elle seçebilirsin."
+  },
+  "importSummary": {
+    "message": "{0} pencere, {1} sekme, {2} yer imi"
+  },
+  "importNoTabs": {
+    "message": "Oturum okunamadı. Açık tarayıcıda Fire Axolotl Export ile JSON oluşturup kaynak olarak dosyayı seçebilirsin."
+  },
+  "importNoMarks": {
+    "message": "Yer imleri okunamadı. Kaynak tarayıcıyı kapatıp tekrar dene."
+  },
+  "importConfirm": {
+    "message": "Yalnızca güvendiğin kaynakları aktar. Siteler açılacak ve yer imleri mevcut listeye eklenecek. Tekrar aktarmak kopyalar oluşturabilir."
+  },
+  "importDone": {
+    "message": "Aktarım tamamlandı."
+  }
+}

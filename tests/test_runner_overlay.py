@@ -21,7 +21,7 @@ class RunnerOverlayTests(unittest.TestCase):
             with zipfile.ZipFile(archive, 'w') as output:
                 output.writestr('unrelated/native.dat', original)
                 output.writestr(bundled_game.PREFIX + 'aion-obsolete.pck', b'obsolete owned game bytes')
-                output.writestr(PREFIX + 'built_in_addons.json', '{"builtins":[{"addon_id":"aion@fire-axolotl.browser","addon_version":"0.1.0","res_url":"resource://builtin-addons/aion/"}]}')
+                output.writestr(PREFIX + 'built_in_addons.json', '{"builtins":[]}')
                 output.writestr('defaults/preferences/firefox-branding.js', (Path(__file__).resolve().parents[1] / 'browser/preferences/fire-axolotl.js').read_bytes())
                 output.writestr(PREFIX + 'aion-chrome.js', 'old UI')
                 output.writestr(PREFIX + 'preferences/preferences.xhtml', '<window><!-- Fire Axolotl preferences begin --><old/><!-- Fire Axolotl preferences end --></window>')
@@ -38,6 +38,10 @@ class RunnerOverlayTests(unittest.TestCase):
                 second = apply(runtime)
             self.assertEqual(second['changed'], {})
             self.assertEqual(second['original_browser_omni_sha256'], second['browser_omni_sha256'])
+            with zipfile.ZipFile(archive, 'a') as output:
+                output.writestr('chrome/browser/builtin-addons/aion/manifest.json', '{}')
+            with patch('runner_overlay.overlay_resources', return_value=({}, [])), self.assertRaisesRegex(ValueError, 'Legacy companion'):
+                apply(runtime)
             identity.write_text('[App]\nID=other-browser\nName=Other\n')
             with self.assertRaisesRegex(ValueError, 'Fire Axolotl'):
                 apply(runtime)

@@ -23,6 +23,8 @@ def verify(package):
             name = PurePosixPath(entry)
             if name.is_absolute() or '..' in name.parts or (windows and ('\\' in entry or ':' in entry)):
                 raise ValueError('Unsafe package path')
+            if name.name.lower() in {'onnxruntime.dll', 'libonnxruntime.so', 'libonnxruntime.dylib'} or name.suffix.lower() in {'.onnx', '.gguf'}:
+                raise ValueError(f'Unexpected local inference payload: {name}')
         unique = [name.casefold() for name in names] if windows else names
         if len(unique) != len(set(unique)):
             raise ValueError('Duplicate package paths')
@@ -56,6 +58,17 @@ def verify(package):
                 raise ValueError('Expected a real Windows x64 native executable')
         if json.loads(read('distribution/policies.json')) != json.loads((ROOT / 'browser/policies.json').read_text()):
             raise ValueError('Packaged privacy policy differs from the reviewed policy')
+        catalog = json.loads((ROOT / 'addons.json').read_text())
+        if json.loads(read('distribution/sources/addons.json')) != catalog:
+            raise ValueError('Packaged add-on inventory differs from reviewed pins')
+        for item in catalog['addons'].values():
+            if item['install'] == 'distribution':
+                data = read('distribution/extensions/' + item['id'] + '.xpi')
+                if hashlib.sha256(data).hexdigest() != item['sha256']:
+                    raise ValueError('Unexpected distribution extension: ' + item['id'])
+        for slug, item in catalog['sources'].items():
+            if hashlib.sha256(read('distribution/sources/' + slug + '.tar.gz')).hexdigest() != item['sha256']:
+                raise ValueError('Missing or incorrect add-on source: ' + slug)
         receipt = json.loads(read('distribution/sources/ublock-origin.json'))
         if any(receipt.get(key) != component[key] for key in component):
             raise ValueError('Packaged component inventory does not match the reviewed pin')

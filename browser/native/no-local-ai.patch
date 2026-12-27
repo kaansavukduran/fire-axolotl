@@ -1,0 +1,646 @@
+--- a/dom/moz.build
++++ b/dom/moz.build
+@@ -52,7 +52,6 @@
+     "grid",
+     "html",
+     "jsurl",
+-    "onnx",
+     "mathml",
+     "media",
+     "midi",
+--- a/dom/webidl/moz.build
++++ b/dom/webidl/moz.build
+@@ -860,7 +860,6 @@
+     "OfflineAudioContext.webidl",
+     "OffscreenCanvas.webidl",
+     "OffscreenCanvasRenderingContext2D.webidl",
+-    "ONNX.webidl",
+     "OscillatorNode.webidl",
+     "PaintRequest.webidl",
+     "PaintRequestList.webidl",
+@@ -1149,12 +1148,6 @@
+     "XSLTProcessor.webidl",
+ ]
+
+-# Native llama.cpp for ml engine.
+-if CONFIG["MOZ_WIDGET_TOOLKIT"] != "android":
+-    WEBIDL_FILES += [
+-        "LlamaRunner.webidl",
+-    ]
+-
+ if CONFIG["MOZ_WEBRTC"]:
+     WEBIDL_FILES += [
+         "PeerConnectionImpl.webidl",
+--- a/toolkit/components/ml/moz.build
++++ b/toolkit/components/ml/moz.build
+@@ -3,9 +3,6 @@
+ # file, You can obtain one at http://mozilla.org/MPL/2.0/.
+
+ SPHINX_TREES["/toolkit/components/ml"] = "docs"
+-
+-if CONFIG["ONNX_RUNTIME"]:
+-    FINAL_TARGET_FILES += ["%" + CONFIG["ONNX_RUNTIME"]]
+
+ JAR_MANIFESTS += ["jar.mn"]
+
+@@ -17,9 +14,6 @@
+     "security",
+     "tests",
+ ]
+-
+-if CONFIG["MOZ_WIDGET_TOOLKIT"] != "android":
+-    DIRS += ["backends/llama"]
+
+ XPCSHELL_TESTS_MANIFESTS += ["tests/xpcshell/xpcshell.toml"]
+
+--- a/toolkit/components/ml/MLUtils.cpp
++++ b/toolkit/components/ml/MLUtils.cpp
+@@ -95,14 +95,7 @@
+ }
+
+ NS_IMETHODIMP MLUtils::CanUseLlamaCpp(bool* _retval) {
+-#ifdef __x86_64__
+-  *_retval = mozilla::supports_avx2();
+-#elif defined(__aarch64__)
+-  *_retval = true;
+-#else
+   *_retval = false;
+-#endif
+-
+   return NS_OK;
+ }
+
+--- a/toolkit/components/ml/jar.mn
++++ b/toolkit/components/ml/jar.mn
+@@ -7,27 +7,15 @@
+     content/global/ml/AIFeature.sys.mjs                   (AIFeature.sys.mjs)
+     content/global/ml/ClusterAlgos.sys.mjs                (content/ClusterAlgos.sys.mjs)
+     content/global/ml/EngineProcess.sys.mjs     	        (content/EngineProcess.sys.mjs)
+-    content/global/ml/MLEngine.worker.mjs       	        (content/MLEngine.worker.mjs)
+     content/global/ml/ModelHub.sys.mjs          	        (content/ModelHub.sys.mjs)
+     content/global/ml/mozilla-logo.webp                   (content/mozilla-logo.webp)
+-    content/global/ml/backends/ONNXPipeline.mjs           (content/backends/ONNXPipeline.mjs)
+-    content/global/ml/backends/Pipeline.mjs               (content/backends/Pipeline.mjs)
+     content/global/ml/Utils.sys.mjs             	        (content/Utils.sys.mjs)
+     content/global/ml/BlockWords.sys.mjs                  (content/BlockWords.sys.mjs)
+     content/global/ml/EmbeddingsGenerator.sys.mjs         (content/nlp/EmbeddingsGenerator.sys.mjs)
+     content/global/ml/StopWords.sys.mjs                   (content/nlp/StopWords.sys.mjs)
+     content/global/ml/NLPUtils.sys.mjs                    (content/nlp/Utils.sys.mjs)
+     content/global/ml/OPFS.sys.mjs             	          (content/OPFS.sys.mjs)
+-    content/global/ml/ort.webgpu.mjs            	        (vendor/ort.webgpu.mjs)
+-    content/global/ml/ort-wasm-simd-threaded.jsep.mjs 	  (vendor/ort-wasm-simd-threaded.jsep.mjs)
+-    content/global/ml/transformers.js           	        (vendor/transformers.js)
+-    content/global/ml/wllama-module.mjs                   (vendor/wllama-module.mjs)
+-    content/global/ml/backends/LlamaPipeline.mjs          (content/backends/LlamaPipeline.mjs)
+     content/global/ml/ThomSample.mjs                      (content/ThomSample.mjs)
+-    content/global/ml/backends/LlamaCppPipeline.mjs       (content/backends/LlamaCppPipeline.mjs)
+-    content/global/ml/backends/OpenAIPipeline.mjs         (content/backends/OpenAIPipeline.mjs)
+-    content/global/ml/backends/StaticEmbeddingsPipeline.mjs (content/backends/StaticEmbeddingsPipeline.mjs)
+-    content/global/ml/openai.mjs                          (vendor/openai/dist/openai.mjs)
+     content/global/ml/MLTelemetry.sys.mjs                 (MLTelemetry.sys.mjs)
+     content/global/ml/security/ConditionEvaluator.sys.mjs            (security/ConditionEvaluator.sys.mjs)
+     content/global/ml/security/DecisionTypes.sys.mjs                 (security/DecisionTypes.sys.mjs)
+@@ -36,9 +24,3 @@
+     content/global/ml/security/SecurityOrchestrator.sys.mjs          (security/SecurityOrchestrator.sys.mjs)
+     content/global/ml/security/SecurityUtils.sys.mjs                 (security/SecurityUtils.sys.mjs)
+     content/global/ml/security/policies/tool-execution-policies.json (security/policies/tool-execution-policies.json)
+-#ifdef NIGHTLY_BUILD
+-    content/global/ml/ort.webgpu-dev.mjs        	        (vendor/ort.webgpu-dev.mjs)
+-    content/global/ml/transformers-dev.js       	        (vendor/transformers-dev.js)
+-    content/global/ml/wllama-module-dev.mjs               (vendor/wllama-module-dev.mjs)
+-    content/global/ml/openai-dev.mjs                      (vendor/openai/dist/openai-dev.mjs)
+-#endif
+--- a/toolkit/components/translations/jar.mn
++++ b/toolkit/components/translations/jar.mn
+@@ -3,17 +3,8 @@
+ # file, You can obtain one at http://mozilla.org/MPL/2.0/.
+
+ toolkit.jar:
+-    content/global/translations/about-translations.html       (content/about-translations.html)
+-    content/global/translations/about-translations.css        (content/about-translations.css)
+-    content/global/translations/about-translations.mjs        (content/about-translations.mjs)
+-    content/global/translations/bergamot-translator.js        (bergamot-translator/bergamot-translator.js)
+     content/global/translations/translations-document.sys.mjs (content/translations-document.sys.mjs)
+-    content/global/translations/translations-engine.sys.mjs   (content/translations-engine.sys.mjs)
+-    content/global/translations/translations-engine.worker.js (content/translations-engine.worker.js)
+     content/global/translations/Translator.mjs                (content/Translator.mjs)
+     content/global/translations/TranslationsTelemetry.sys.mjs (TranslationsTelemetry.sys.mjs)
+     content/global/translations/TranslationsFeature.sys.mjs   (TranslationsFeature.sys.mjs)
+     content/global/translations/TranslationsUtils.mjs         (TranslationsUtils.mjs)
+-
+-    # Uncomment the following line to test a local build of Bergamot. It will automatically be loaded in.
+-    # content/global/translations/bergamot-translator.wasm.zst   (bergamot-translator/thirdparty/translations/inference/build-wasm/bergamot-translator.wasm.zst)
+--- a/toolkit/components/ml/actors/moz.build
++++ b/toolkit/components/ml/actors/moz.build
+@@ -3,6 +3,5 @@
+ # file, You can obtain one at http://mozilla.org/MPL/2.0/.
+
+ FINAL_TARGET_FILES.actors += [
+-    "MLEngineChild.sys.mjs",
+     "MLEngineParent.sys.mjs",
+ ]
+--- a/toolkit/components/translations/actors/moz.build
++++ b/toolkit/components/translations/actors/moz.build
+@@ -3,10 +3,6 @@
+ # file, You can obtain one at http://mozilla.org/MPL/2.0/.
+
+ FINAL_TARGET_FILES.actors += [
+-    "AboutTranslationsChild.sys.mjs",
+-    "AboutTranslationsParent.sys.mjs",
+     "TranslationsChild.sys.mjs",
+-    "TranslationsEngineChild.sys.mjs",
+-    "TranslationsEngineParent.sys.mjs",
+     "TranslationsParent.sys.mjs",
+ ]
+--- a/toolkit/modules/ActorManagerParent.sys.mjs
++++ b/toolkit/modules/ActorManagerParent.sys.mjs
+@@ -48,17 +48,6 @@
+     },
+   },
+
+-  // A single process (shared with translations) that manages machine learning engines.
+-  MLEngine: {
+-    remoteTypes: ["inference"],
+-    parent: {
+-      esModuleURI: "resource://gre/actors/MLEngineParent.sys.mjs",
+-    },
+-    child: {
+-      esModuleURI: "resource://gre/actors/MLEngineChild.sys.mjs",
+-    },
+-    enablePreference: "browser.ml.enable",
+-  },
+
+   ProcessConduits: {
+     // "parent" remoteTypes is currently needed to support MV3 background service workers
+@@ -76,17 +65,6 @@
+     enablePreference: "extensions.backgroundServiceWorker.enabled",
+   },
+
+-  // A single process (shared with MLEngine) that controls all of the translations.
+-  TranslationsEngine: {
+-    remoteTypes: ["inference"],
+-    parent: {
+-      esModuleURI: "resource://gre/actors/TranslationsEngineParent.sys.mjs",
+-    },
+-    child: {
+-      esModuleURI: "resource://gre/actors/TranslationsEngineChild.sys.mjs",
+-    },
+-    enablePreference: "browser.translations.enable",
+-  },
+ };
+
+ /**
+@@ -788,22 +766,6 @@
+       },
+     },
+     matches: ["about:pdf", "about:pdf?*", "about:pdf#*"],
+-    remoteTypes: ["privilegedabout"],
+-  };
+-
+-  JSWINDOWACTORS.AboutTranslations = {
+-    parent: {
+-      esModuleURI: "resource://gre/actors/AboutTranslationsParent.sys.mjs",
+-    },
+-    child: {
+-      esModuleURI: "resource://gre/actors/AboutTranslationsChild.sys.mjs",
+-      events: {
+-        // Run the actor before any content of the page appears to inject functions.
+-        DOMDocElementInserted: {},
+-        DOMContentLoaded: {},
+-      },
+-    },
+-    matches: ["about:translations"],
+     remoteTypes: ["privilegedabout"],
+   };
+
+--- a/docshell/build/components.conf
++++ b/docshell/build/components.conf
+@@ -41,7 +41,6 @@
+     about_pages.append('profiles')
+ if buildconfig.substs['MOZ_WIDGET_TOOLKIT'] != 'android':
+     about_pages.append('pdf')
+-    about_pages.append('translations')
+ if buildconfig.substs['MOZ_WIDGET_TOOLKIT'] == 'android':
+     about_pages.append('crashcontentjava')
+     about_pages.append('home')
+--- a/docshell/base/nsAboutRedirector.cpp
++++ b/docshell/base/nsAboutRedirector.cpp
+@@ -223,14 +223,6 @@
+ #endif
+     {"telemetry", "chrome://global/content/aboutTelemetry.xhtml",
+      nsIAboutModule::ALLOW_SCRIPT | nsIAboutModule::IS_SECURE_CHROME_UI},
+-#ifndef MOZ_WIDGET_ANDROID
+-    {"translations",
+-     "chrome://global/content/translations/about-translations.html",
+-     nsIAboutModule::ALLOW_SCRIPT |
+-         nsIAboutModule::URI_SAFE_FOR_UNTRUSTED_CONTENT |
+-         nsIAboutModule::URI_MUST_LOAD_IN_CHILD |
+-         nsIAboutModule::URI_CAN_LOAD_IN_PRIVILEGEDABOUT_PROCESS},
+-#endif
+     {"url-classifier", "chrome://global/content/aboutUrlClassifier.xhtml",
+      nsIAboutModule::ALLOW_SCRIPT},
+     {"webrtc", "chrome://global/content/aboutwebrtc/aboutWebrtc.html",
+--- a/toolkit/components/ml/content/EngineProcess.sys.mjs
++++ b/toolkit/components/ml/content/EngineProcess.sys.mjs
+@@ -1161,42 +1161,7 @@
+    * @returns {Promise<JSProcessActorParent>}
+    */
+   static async #getEngineActor({ actorName }) {
+-    let keepAlive = await ChromeUtils.ensureHeadlessContentProcess(
+-      "inference",
+-      { preferUsed: true }
+-    );
+-    if (!keepAlive?.domProcess?.canSend) {
+-      return null;
+-    }
+-
+-    try {
+-      // The inference engine starts system-principal ChromeWorker instances
+-      // within the content process, so needs to be marked as having loaded that
+-      // principal. Remove this when we stop using system workers for inference.
+-      keepAlive.domProcess.aboutToLoadOrigin(
+-        Services.scriptSecurityManager.getSystemPrincipal()
+-      );
+-
+-      const actor = keepAlive.domProcess.getActor(actorName);
+-
+-      // keep track of the childID for the inference process, so we can observe its shutdowns.
+-      actor.childID = keepAlive.domProcess.childID;
+-
+-      if (actor && !actor.processKeepAlive) {
+-        ChromeUtils.addProfilerMarker(
+-          "EngineProcess",
+-          {},
+-          `Setting ${actorName} "inference" process keep-alive`
+-        );
+-        actor.processKeepAlive = keepAlive;
+-        keepAlive = null;
+-      }
+-      return actor;
+-    } finally {
+-      if (keepAlive) {
+-        keepAlive.invalidateKeepAlive();
+-      }
+-    }
++    throw new Error("Local inference is not included in Fire Axolotl.");
+   }
+
+   /**
+--- a/toolkit/components/ml/content/ModelHub.sys.mjs
++++ b/toolkit/components/ml/content/ModelHub.sys.mjs
+@@ -1496,12 +1496,7 @@
+   }
+
+   async #fetch(url, options) {
+-    const result = this.allowedURL(url);
+-    if (result && !result.allowed) {
+-      throw new ForbiddenURLError(url, result.rejectionType);
+-    }
+-
+-    return lazy.MLUtils.fetchUrl(url, options);
++    throw new Error("Local inference is not included in Fire Axolotl.");
+   }
+
+   /**
+@@ -1629,15 +1624,7 @@
+    * @returns {string} The full URL
+    */
+   #fileUrl({ model, revision, file, modelHubRootUrl, modelHubUrlTemplate }) {
+-    const rootUrl = modelHubRootUrl || this.rootUrl;
+-    return lazy.createFileUrl({
+-      model,
+-      revision,
+-      file,
+-      rootUrl,
+-      urlTemplate: modelHubUrlTemplate || this.urlTemplate,
+-      addDownloadParams: !rootUrl.startsWith(LOCAL_CHROME_PREFIX),
+-    });
++    throw new Error("Local inference is not included in Fire Axolotl.");
+   }
+
+   /**
+--- a/toolkit/components/translations/actors/TranslationsParent.sys.mjs
++++ b/toolkit/components/translations/actors/TranslationsParent.sys.mjs
+@@ -1233,28 +1233,7 @@
+    * @returns {boolean}
+    */
+   static getIsTranslationsEngineSupported() {
+-    if (lazy.simulateUnsupportedEnginePref) {
+-      // Use the non-lazy console.log so that the user is always informed as to why
+-      // the translations engine is not working.
+-      console.log(
+-        "Translations: The translations engine is disabled through the pref " +
+-          '"browser.translations.simulateUnsupportedEngine".'
+-      );
+-
+-      // The user is manually testing unsupported engines.
+-      return false;
+-    }
+-
+-    if (TranslationsParent.#isTranslationsEngineMocked) {
+-      // A mocked translations engine is always supported.
+-      return true;
+-    }
+-
+-    if (TranslationsParent.#isTranslationsEngineSupported === null) {
+-      TranslationsParent.#isTranslationsEngineSupported = detectSimdSupport();
+-    }
+-
+-    return TranslationsParent.#isTranslationsEngineSupported;
++    return false;
+   }
+
+   /**
+@@ -2333,67 +2312,7 @@
+    *  - The list of records that were updated in the client's database.
+    */
+   static async #handleUpdatedRecords(client, updatedRecords) {
+-    // Gather any updated records whose attachments were previously downloaded.
+-    const recordsWithAttachmentsToReplace = [];
+-    for (const {
+-      old: recordBeforeUpdate,
+-      new: recordAfterUpdate,
+-    } of updatedRecords) {
+-      if (await client.attachments.isDownloaded(recordBeforeUpdate)) {
+-        recordsWithAttachmentsToReplace.push({
+-          recordBeforeUpdate,
+-          recordAfterUpdate,
+-        });
+-      }
+-    }
+-
+-    // Attempt to delete all of the attachments for the old versions of the updated records.
+-    const failedDeletions = [];
+-    await Promise.all(
+-      recordsWithAttachmentsToReplace.map(async ({ recordBeforeUpdate }) => {
+-        try {
+-          await client.attachments.deleteDownloaded(recordBeforeUpdate);
+-        } catch (error) {
+-          failedDeletions.push({ record: recordBeforeUpdate, error });
+-        }
+-      })
+-    );
+-
+-    // Report deletion failures if any occurred.
+-    if (failedDeletions.length) {
+-      lazy.console.warn(
+-        'Remote Settings "sync" event failed to delete old record attachments for updated records.'
+-      );
+-      for (const { record, error } of failedDeletions) {
+-        lazy.console.error(
+-          `Failed to delete old attachment for updated record ${record.name}: ${error.reason}`
+-        );
+-      }
+-    }
+-
+-    // Attempt to download all of the attachments for the new versions of the updated records.
+-    const failedDownloads = [];
+-    await Promise.all(
+-      recordsWithAttachmentsToReplace.map(async ({ recordAfterUpdate }) => {
+-        try {
+-          await client.attachments.download(recordAfterUpdate);
+-        } catch (error) {
+-          failedDownloads.push({ record: recordAfterUpdate, error });
+-        }
+-      })
+-    );
+-
+-    // Report deletion failures if any occurred.
+-    if (failedDownloads.length) {
+-      lazy.console.warn(
+-        'Remote Settings "sync" event failed to download new record attachments for updated records.'
+-      );
+-      for (const { record, error } of failedDeletions) {
+-        lazy.console.error(
+-          `Failed to download new attachment for updated record ${record.name}: ${error.reason}`
+-        );
+-      }
+-    }
++    return;
+   }
+
+   /**
+@@ -2985,39 +2904,7 @@
+    * @returns {Promise<Blob>}
+    */
+   static async #getBergamotWasmBlob() {
+-    const start = Date.now();
+-    const client = TranslationsParent.#getTranslationsWasmRemoteClient();
+-
+-    const localCopy =
+-      await TranslationsParent.#maybeFetchLocalBergamotWasmBlob();
+-    if (localCopy) {
+-      return localCopy;
+-    }
+-
+-    // Unlike the models, greedily download the wasm. It will pull it from a locale
+-    // cache on disk if it's already been downloaded. Do not retain a copy, as
+-    // this will be running in the parent process. It's not worth holding onto
+-    // this much memory, so reload it every time it is needed.
+-
+-    await chaosModeError(1 / 3);
+-
+-    const record = await this.#getBergamotWasmRecord();
+-    let payload;
+-    try {
+-      payload = await client.attachments.download(record);
+-    } catch (error) {
+-      this.#bergamotWasmRecordPromise = null;
+-      throw error;
+-    }
+-
+-    const blob = payload.blob ?? new Blob([payload.buffer]);
+-
+-    const duration = Date.now() - start;
+-    lazy.console.log(
+-      `"bergamot-translator" wasm binary loaded in ${duration / 1000} seconds`
+-    );
+-
+-    return blob;
++    throw new Error("Local inference is not included in Fire Axolotl.");
+   }
+
+   /**
+@@ -3070,50 +2957,14 @@
+    * @param {string} language The BCP 47 language tag.
+    */
+   static async downloadLanguageFiles(language) {
+-    const client = TranslationsParent.#getTranslationModelsRemoteClient();
+-
+-    const queue = [];
+-
+-    for (const record of await TranslationsParent.getRecordsForTranslatingToAndFromAppLanguage(
+-      language,
+-      /* includePivotRecords */ true
+-    )) {
+-      await chaosMode(1 / 6);
+-      const download = () => {
+-        lazy.console.log("Downloading record", record.name, record.id);
+-        return client.attachments.download(record);
+-      };
+-      queue.push({ download });
+-    }
+-
+-    return downloadManager(queue);
++    throw new Error("Local inference is not included in Fire Axolotl.");
+   }
+
+   /**
+    * Download all files used for translations.
+    */
+   static async downloadAllFiles() {
+-    const client = TranslationsParent.#getTranslationModelsRemoteClient();
+-
+-    const queue = [];
+-
+-    for (const record of (
+-      await TranslationsParent.#getTranslationModelRecords()
+-    ).values()) {
+-      queue.push({
+-        // The download may be attempted multiple times.
+-        onFailure: () => {
+-          console.error("Failed to download", record.name);
+-        },
+-        download: () => client.attachments.download(record),
+-      });
+-    }
+-
+-    queue.push({
+-      download: () => TranslationsParent.#getBergamotWasmBlob(),
+-    });
+-
+-    return downloadManager(queue);
++    throw new Error("Local inference is not included in Fire Axolotl.");
+   }
+
+   /**
+@@ -3355,106 +3206,7 @@
+     targetLanguage,
+     variant
+   ) {
+-    if (!sourceLanguage || !targetLanguage) {
+-      console.error({ sourceLanguage, targetLanguage });
+-      throw new Error("A source or target language was not provided.");
+-    }
+-    const client = TranslationsParent.#getTranslationModelsRemoteClient();
+-
+-    lazy.console.log(
+-      `Beginning model downloads: "${sourceLanguage}" to "${targetLanguage}"`
+-    );
+-
+-    const records = [
+-      ...(await TranslationsParent.#getTranslationModelRecords()).values(),
+-    ];
+-
+-    /** @type {LanguageTranslationModelFiles} */
+-    const languageModelFiles = {};
+-
+-    // Use Promise.all to download (or retrieve from cache) the model files in parallel.
+-    await Promise.all(
+-      records.map(async record => {
+-        if (
+-          !lazy.TranslationsUtils.langTagsMatch(
+-            record.sourceLanguage,
+-            sourceLanguage
+-          ) ||
+-          !lazy.TranslationsUtils.langTagsMatch(
+-            record.targetLanguage,
+-            targetLanguage
+-          ) ||
+-          record.variant !== variant
+-        ) {
+-          // Only use models that match.
+-          return;
+-        }
+-
+-        const start = Date.now();
+-
+-        // Download or retrieve from the local cache:
+-
+-        await chaosMode(1 / 3);
+-
+-        const payload = await client.attachments.download(record);
+-        const blob = payload.blob ?? new Blob([payload.buffer]);
+-
+-        languageModelFiles[record.fileType] = {
+-          blob,
+-          record,
+-        };
+-
+-        const duration = Date.now() - start;
+-        lazy.console.log(
+-          `Translation model fetched in ${duration / 1000} seconds:`,
+-          record.sourceLanguage,
+-          record.targetLanguage,
+-          record.variant,
+-          record.fileType,
+-          record.version
+-        );
+-      })
+-    );
+-
+-    // Validate that all of the files we expected were actually available and
+-    // downloaded.
+-
+-    if (!languageModelFiles.model) {
+-      throw new Error(
+-        `No model file was found for "${sourceLanguage}" to "${targetLanguage}."`
+-      );
+-    }
+-
+-    if (!languageModelFiles.lex && lazy.useLexicalShortlist) {
+-      throw new Error(
+-        `No lex file was found for "${sourceLanguage}" to "${targetLanguage}."`
+-      );
+-    }
+-
+-    if (languageModelFiles.vocab) {
+-      if (languageModelFiles.srcvocab) {
+-        throw new Error(
+-          `A srcvocab and vocab file were both included for "${sourceLanguage}" to "${targetLanguage}." Only one is needed.`
+-        );
+-      }
+-      if (languageModelFiles.trgvocab) {
+-        throw new Error(
+-          `A trgvocab and vocab file were both included for "${sourceLanguage}" to "${targetLanguage}." Only one is needed.`
+-        );
+-      }
+-    } else if (!languageModelFiles.srcvocab || !languageModelFiles.trgvocab) {
+-      throw new Error(
+-        `No vocab files were provided for "${sourceLanguage}" to "${targetLanguage}."`
+-      );
+-    }
+-
+-    /** @type {TranslationModelPayload} */
+-    return {
+-      sourceLanguage,
+-      targetLanguage,
+-      variant,
+-      languageModelFiles,
+-    };
++    throw new Error("Local inference is not included in Fire Axolotl.");
+   }
+
+   static async getLanguageSize(language) {
+--- a/modules/libpref/init/all.js
++++ b/modules/libpref/init/all.js
+@@ -3641,7 +3641,7 @@
+ pref("browser.ai.control.smartWindow", "default");
+
+ // Enable the experimental machine learning inference engine.
+-pref("browser.ml.enable", true);
++pref("browser.ml.enable", false, locked);
+ // Set to "All" to see all logs, which are useful for debugging.
+ pref("browser.ml.logLevel", "Error");
+ // Model hub root URL used to download models.
+--- a/browser/app/profile/firefox.js
++++ b/browser/app/profile/firefox.js
+@@ -2414,7 +2414,7 @@
+
+ // Enable Firefox translations powered by the Bergamot translations
+ // engine https://browser.mt/.
+-pref("browser.translations.enable", true);
++pref("browser.translations.enable", false, locked);
+
+ // Enable Firefox Select translations powered by Bergamot translations
+ // engine https://browser.mt/.

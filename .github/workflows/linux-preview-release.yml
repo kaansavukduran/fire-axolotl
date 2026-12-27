@@ -109,10 +109,6 @@ jobs:
         env:
           AION_NATIVE_BINARY: /usr/lib/fire-axolotl-preview/fire-axolotl
         run: python3 tests/native_tools.py
-      - name: Real native English-Turkish inference and offline reuse after model download
-        env:
-          AION_NATIVE_BINARY: /usr/lib/fire-axolotl-preview/fire-axolotl
-        run: python3 tests/native_translation.py
       - name: Sample actual default new-tab network attempts without TLS exceptions
         env:
           AION_NATIVE_BINARY: /usr/lib/fire-axolotl-preview/fire-axolotl
@@ -138,8 +134,6 @@ jobs:
             work/tools-test-artifacts/
             work/newtab-test-artifacts/
             work/game-link-verification.json
-            work/translation-test-artifacts/*.json
-            work/translation-test-artifacts/*.png
             work/network-test-artifacts/results.json
           retention-days: 14
   publish:

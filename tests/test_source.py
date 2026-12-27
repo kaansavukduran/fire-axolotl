@@ -42,12 +42,14 @@ class SourceSafetyTests(unittest.TestCase):
                 load('prepare_source').replace_once(path, 'old anchor', 'new content')
             self.assertEqual(path.read_text(), 'changed upstream')
 
-    def test_addon_package_is_reproducible(self):
-        with tempfile.TemporaryDirectory() as directory:
-            build = load('package_extension').package
-            first = build(Path(directory) / 'a.xpi')
-            second = build(Path(directory) / 'b.xpi')
-            self.assertEqual(hashlib.sha256(first.read_bytes()).digest(), hashlib.sha256(second.read_bytes()).digest())
+    def test_distribution_pins_and_corrupt_cache(self):
+        addons = load('desktop_addons')
+        addons.validate()
+        with tempfile.TemporaryDirectory() as folder:
+            addons.CACHE = Path(folder)
+            (addons.CACHE / 'test.xpi').write_bytes(b'invalid')
+            with self.assertRaisesRegex(ValueError, 'does not match'):
+                addons.fetch('test.xpi', addons.ADDONS['search_by_image'])
 
     def test_preferences_upgrade_replaces_existing_controls_without_duplicate_ids(self):
         with tempfile.TemporaryDirectory() as directory:

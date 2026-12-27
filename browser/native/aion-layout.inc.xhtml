@@ -37,4 +37,25 @@
   </html:label>
   <description data-aion-l10n="newtabGameSettings"/>
   <description id="aion-layout-status" role="status"/>
+  <html:section id="ax-transfer" style="margin-block:1.5em;display:grid;gap:.7em;min-width:0">
+    <html:h2 data-aion-l10n="importTitle"/>
+    <html:span data-aion-l10n="importHelp"/>
+    <html:label for="ax-source" data-aion-l10n="importSource"/>
+    <html:select id="ax-source" style="font:inherit;padding:.5em">
+      <html:option value="" data-aion-l10n="importChoose"/>
+      <html:option value="chrome">Google Chrome</html:option>
+      <html:option value="firefox">Mozilla Firefox</html:option>
+      <html:option value="file" data-aion-l10n="importFile"/>
+    </html:select>
+    <html:label for="ax-profile" data-aion-l10n="importProfile"/>
+    <html:select id="ax-profile" style="font:inherit;padding:.5em;max-width:100%" disabled="disabled"/>
+    <html:button id="ax-browse" disabled="disabled" data-aion-l10n="importBrowse"/>
+    <html:label><html:input type="checkbox" checked="checked" id="ax-tabs"/> <html:span data-aion-l10n="importTabs"/></html:label>
+    <html:label><html:input type="checkbox" checked="checked" id="ax-bookmarks"/> <html:span data-aion-l10n="importBookmarks"/></html:label>
+    <html:div>
+      <html:button id="ax-preview" disabled="disabled" data-aion-l10n="importPreview"/>
+      <html:button id="ax-run" class="primary" disabled="disabled" data-aion-l10n="importRun"/>
+    </html:div>
+    <html:output id="ax-status" role="status" style="white-space:pre-line;overflow-wrap:anywhere"/>
+  </html:section>
 </groupbox>
