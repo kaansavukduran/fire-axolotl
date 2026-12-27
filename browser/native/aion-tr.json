@@ -1,0 +1,68 @@
+{
+  "light": {
+    "message": "Açık"
+  },
+  "dark": {
+    "message": "Koyu"
+  },
+  "systemFont": {
+    "message": "Sistem yazı tipi"
+  },
+  "saved": {
+    "message": "Kaydedildi."
+  },
+  "tabLayout": {
+    "message": "Sekme yerleşimi"
+  },
+  "tabLayoutHelp": {
+    "message": "Sekmeler üstte, solda veya sağda olabilir. Seçimin bu profilde saklanır ve açık pencerelere uygulanır."
+  },
+  "tabPosition": {
+    "message": "Sekmelerin konumu"
+  },
+  "tabsTop": {
+    "message": "Üstte"
+  },
+  "tabsLeft": {
+    "message": "Solda"
+  },
+  "tabsRight": {
+    "message": "Sağda"
+  },
+  "customizeToolbar": {
+    "message": "Araç çubuğunu özelleştir"
+  },
+  "customizationHelp": {
+    "message": "Önerilen düzen sekmeleri üste alır, ekran görüntüsü ve yakınlaştırma düğmelerini ekler ve yer imleri çubuğunu gizler. Sayfa yakınlaştırması değişmez."
+  },
+  "websiteTheme": {
+    "message": "Sitelerin alacağı renk tercihi"
+  },
+  "websiteThemeAuto": {
+    "message": "Tarayıcı temasını takip et · site tasarımı korunur"
+  },
+  "websiteThemeHelp": {
+    "message": "Sitelerin kendi renklerine veya kaydettiğin tema seçimine müdahale edilmez. Yalnızca tarayıcının renk tercihini soran siteler bu seçimi alır. Varsayılan koyu tarayıcıda bu tercih koyudur. Sayfalar zorla karartılmaz."
+  },
+  "browserFont": {
+    "message": "Tarayıcı arayüzü yazı tipi"
+  },
+  "browserFontHelp": {
+    "message": "Yazı tipi araç çubuklarına, sekmelere ve ayarlara uygulanır. Sitelerin yazı tipi korunur."
+  },
+  "newtabGame": {
+    "message": "Yeni sekmede Aion Endless Run"
+  },
+  "newtabGameHelp": {
+    "message": "Tam oyun tarayıcıya dahildir. Başlat düğmesine tıkladığında çevrimdışı açılır."
+  },
+  "applyToolbarLayout": {
+    "message": "Önerilen üst düzeni uygula"
+  },
+  "newtabWallpaper": {
+    "message": "Yeni sekmede Aion arka planını göster"
+  },
+  "newtabGameSettings": {
+    "message": "Dil, ses, hareket ve oyun kayıtları için oyunun kendi Ayarlar menüsünü kullan."
+  }
+}

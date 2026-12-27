@@ -7,9 +7,7 @@ test('Aion has no local translator or privileged translation actor', () => {
   for (const side of ['Parent', 'Child']) {
     assert.equal(fs.existsSync('browser/native/aion-runner/AionTools' + side + '.sys.mjs'), false);
   }
-  for (const file of ['native/aion-chrome.js', 'extension/popup.html', 'extension/popup.js',
-                      'extension/settings.html', 'extension/_locales/en/messages.json',
-                      'extension/_locales/tr/messages.json']) {
+  for (const file of ['native/aion-chrome.js', 'native/aion-tr.json', 'native/aion-en.json']) {
     assert.doesNotMatch(fs.readFileSync('browser/' + file, 'utf8'),
       /native-translation|AionTools|OpenTranslator|about:translations|localTranslation|nativeTranslation/i);
   }

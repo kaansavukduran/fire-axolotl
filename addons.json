@@ -1,0 +1,58 @@
+{
+  "addons": {
+    "temporary-containers": {
+      "id": "{c607c8df-14a7-4f28-894f-29e8722976af}",
+      "version": "1.9.2",
+      "url": "https://addons.mozilla.org/firefox/downloads/file/3723251/temporary_containers-1.9.2.xpi",
+      "sha256": "3340a08c29be7c83bd0fea3fc27fde71e4608a4532d932114b439aa690e7edc0",
+      "license": "MIT",
+      "install": "distribution"
+    },
+    "search_by_image": {
+      "id": "{2e5ff8c8-32fe-46d0-9fc8-6b8986621f3c}",
+      "version": "8.5.3",
+      "url": "https://addons.mozilla.org/firefox/downloads/file/4840197/search_by_image-8.5.3.xpi",
+      "sha256": "ba604478b50f5c46e13011ea7e3e2906abc7b1b72cb7e87b02c4fbdefa64ae37",
+      "license": "GPL-3.0-only",
+      "install": "distribution"
+    },
+    "global-speed": {
+      "id": "{f4961478-ac79-4a18-87e9-d2fb8c0442c4}",
+      "version": "3.4.128",
+      "url": "https://addons.mozilla.org/firefox/downloads/file/5474766/global_speed-3.4.128.xpi",
+      "sha256": "43e69e3113ad975b688d22d44439135eaff437153a01a4b975ba74e1c0b9eea2",
+      "license": "all-rights-reserved",
+      "install": "amo"
+    },
+    "ublock-origin": {
+      "id": "uBlock0@raymondhill.net",
+      "version": "1.78.2",
+      "url": "https://addons.mozilla.org/firefox/downloads/file/5456990/ublock_origin-1.78.2.xpi",
+      "sha256": "8e2ab7a53250b3543318fe5bf98c5017333296b5d24d6070add67142818d10fe",
+      "license": "GPL-3.0-only",
+      "install": "builtin"
+    },
+    "multi-account-containers": {
+      "id": "@testpilot-containers",
+      "version": "8.4.1",
+      "url": "https://addons.mozilla.org/firefox/downloads/file/5272233/multi_account_containers-8.4.1.xpi",
+      "sha256": "095d9d470158c2c09638b460dee0fca4489b9e47f512ea168d9498f964c79b64",
+      "license": "MPL-2.0",
+      "install": "distribution"
+    }
+  },
+  "sources": {
+    "multi-account-containers": {
+      "url": "https://codeload.github.com/mozilla/multi-account-containers/tar.gz/a77ca17f7825fac919f36d9753007817de782bf1",
+      "sha256": "35be4a421a30bb5128d2344eef813539bcb5eb6bd23c2644e012a99726f96948"
+    },
+    "containers-locales": {
+      "url": "https://codeload.github.com/mozilla-l10n/multi-account-containers-l10n/tar.gz/71f06ce560fabc1003f3558380152db76a038b1e",
+      "sha256": "c1f9e62a575d517b828179cc1ff3335c5fe5e1ed6cff6f337af9fb94295fbecb"
+    },
+    "search-by-image": {
+      "url": "https://codeload.github.com/dessant/search-by-image/tar.gz/2209eb4fcc61e4b53a71e069a1e63757c898d092",
+      "sha256": "2daeab912b684c16d2d2a9f789b4942f8504ad0e10ee26b38e8f4537d8b112da"
+    }
+  }
+}

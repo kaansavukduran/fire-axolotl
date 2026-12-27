@@ -1,0 +1,68 @@
+{
+  "light": {
+    "message": "Light"
+  },
+  "dark": {
+    "message": "Dark"
+  },
+  "systemFont": {
+    "message": "System font"
+  },
+  "saved": {
+    "message": "Saved."
+  },
+  "tabLayout": {
+    "message": "Tab layout"
+  },
+  "tabLayoutHelp": {
+    "message": "Place tabs at the top, left or right. Your choice is saved in this profile and applies to open windows."
+  },
+  "tabPosition": {
+    "message": "Tab position"
+  },
+  "tabsTop": {
+    "message": "Top"
+  },
+  "tabsLeft": {
+    "message": "Left"
+  },
+  "tabsRight": {
+    "message": "Right"
+  },
+  "customizeToolbar": {
+    "message": "Customize the toolbar"
+  },
+  "customizationHelp": {
+    "message": "The suggested layout puts tabs on top, adds screenshot and zoom controls and hides the bookmarks bar. Page zoom stays unchanged."
+  },
+  "websiteTheme": {
+    "message": "Color preference exposed to websites"
+  },
+  "websiteThemeAuto": {
+    "message": "Follow browser theme · preserve site design"
+  },
+  "websiteThemeHelp": {
+    "message": "Site colors and your saved site theme are left untouched. Only sites that ask for your browser color preference use this choice. The default dark browser reports a dark preference. Pages are not forcibly recolored."
+  },
+  "browserFont": {
+    "message": "Browser interface font"
+  },
+  "browserFontHelp": {
+    "message": "Applies to toolbars, tabs and browser settings. Websites keep their fonts."
+  },
+  "newtabGame": {
+    "message": "Aion Endless Run on new tabs"
+  },
+  "newtabGameHelp": {
+    "message": "The full game is included. Click Launch game to play offline."
+  },
+  "applyToolbarLayout": {
+    "message": "Apply suggested top toolbar layout"
+  },
+  "newtabWallpaper": {
+    "message": "Show Aion wallpaper on new tabs"
+  },
+  "newtabGameSettings": {
+    "message": "Use Settings inside the game for language, sound, motion and game records."
+  }
+}
