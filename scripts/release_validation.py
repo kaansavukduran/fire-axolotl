@@ -5,6 +5,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+from desktop_evidence import verified_integration
 import re
 import subprocess
 import sys
@@ -63,8 +64,7 @@ def inputs(directory, evidence, output):
         'integration': 'native-e2e-artifacts/results.json',
     }.items()}
     if (len(reports['native']['passed']) < 11 or len(reports['restart']['passed']) < 4
-            or len(reports['integration']['passed']) < 34
-            or reports['integration']['mode'] != 'compiled-fork'
+            or not verified_integration(reports['integration'])
             or reports['native']['identity']['id'] != '{75450dd9-387d-4289-8b23-7ad6609fa530}'):
         raise ValueError('Required compiled-fork test evidence is missing')
     package = verify(native)

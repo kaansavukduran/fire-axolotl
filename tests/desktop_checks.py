@@ -34,7 +34,7 @@ def check_toolbar(driver, record, artifacts):
     paint = driver.execute_script("""
       const css = selector => getComputedStyle(document.querySelector(selector));
       return [css('#navigator-toolbox').backgroundImage,css('.tabbrowser-tab[selected] .tab-background').borderTopLeftRadius,
-        css('#urlbar-background').borderTopLeftRadius,document.getElementById('PersonalToolbar').collapsed];
+        css('#urlbar .urlbar-background').borderTopLeftRadius,document.getElementById('PersonalToolbar').collapsed];
     """)
     print('Toolbar appearance',paint,flush=True)
     assert 'linear-gradient' in paint[0] and paint[1:3] == ['18px','18px'] and paint[3], paint

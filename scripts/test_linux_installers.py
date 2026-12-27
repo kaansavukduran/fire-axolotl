@@ -42,7 +42,7 @@ def test(image, deb):
         subprocess.run(['dpkg-deb', '--extract', str(deb), str(debroot)], check=True)
         if manifest(debroot / 'usr/lib/fire-axolotl-preview') != expected:
             raise ValueError('Debian payload differs from the verified native package')
-    report = {'passed': ['AppImage --version executes the expected native browser', 'Normal AppImage entry point renders Turkish Aion settings in a real browser window', 'Aion and uBO start as active built-ins through AppImage', 'Extracted AppImage and Debian payloads match the verified native files'], 'limits': 'FUSE-free AppImage runtime path tested; .deb installation and native smoke are separate CI steps.'}
+    report = {'passed': ['AppImage --version executes the expected native browser', 'Normal AppImage entry point renders native tab settings in a real browser window', 'All five add-ons are active through AppImage', 'Extracted AppImage and Debian payloads match the verified native files'], 'limits': 'FUSE-free AppImage runtime path tested; .deb installation and native smoke are separate CI steps.'}
     (artifacts / 'results.json').write_text(json.dumps(report, indent=2) + '\n')
     print(json.dumps(report, indent=2))
 

@@ -112,17 +112,6 @@ try:
     driver.find_element(By.ID, 'container-name').send_keys('Güncelleme · İş')
     driver.find_element(By.CSS_SELECTOR, '#container-form button').click()
     wait.until(lambda d: 'Güncelleme · İş' in d.find_element(By.ID, 'container').text)
-    if driver.find_elements(By.ID, 'tab-translation'): driver.find_element(By.ID, 'tab-translation').click()
-    driver.find_element(By.ID, 'source-text').send_keys('Sürüm · ışık')
-    driver.find_element(By.ID, 'save-word').click()
-    wait.until(lambda d: d.execute_script('return document.getElementById("status").textContent===UI.t("wordSaved");'))
-    driver.get(base + 'characters.html')
-    wait.until(lambda d: d.find_element(By.ID, 'character-canvas').get_attribute('data-character') == 'aion')
-    driver.find_element(By.ID, 'character-file').send_keys(str(ROOT / 'branding/icon-256.png'))
-    wait.until(lambda d: d.find_element(By.ID, 'character-import').is_enabled())
-    driver.find_element(By.ID, 'character-import').click()
-    wait.until(lambda d: d.find_element(By.ID, 'character-canvas').get_attribute('data-character').startswith('custom-'))
-    character = driver.find_element(By.ID, 'character-canvas').get_attribute('data-character')
     driver.quit()
     driver = None
     current = list((ROOT / 'dist/windows-release').glob('*-Setup.exe'))
@@ -162,4 +151,4 @@ finally:
     finally:
         (WORK / 'results.json').write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
 assert report['passed']
-print('Actual Setup upgrade Aion 0.4.0 to 0.5.0 preserved synthetic native passwords, bookmarks, language, appearance, local record, containers, vocabulary and custom PNG without changing the default browser')
+print('Setup upgrade preserved synthetic browser data and replaced the retired extension')

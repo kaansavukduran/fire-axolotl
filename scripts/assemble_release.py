@@ -4,6 +4,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+from desktop_evidence import verified_integration
 import shutil
 import subprocess
 
@@ -36,7 +37,7 @@ def main():
     checks['network'] = json.loads((ROOT / 'work/network-test-artifacts/results.json').read_text())
     if not checks['network']['passed'] or not checks['network']['log_canary_verified'] or checks['network']['forbidden_hosts']:
         raise ValueError('Installed default-network sampling failed or lacked a real local HTTP canary')
-    if checks['integration']['mode'] != 'compiled-fork' or len(checks['integration']['passed']) < 34 or checks['game']['mode'] != 'compiled-fork-normal-newtab' or len(checks['game']['passed']) < 11 or not checks['game'].get('full_game') or not checks['game'].get('offline_first_launch_verified') or not checks['game'].get('isolated_principal_verified') or checks['languages']['mode'] != 'compiled-fork-native-languages' or len(checks['languages']['passed']) < 10:
+    if not verified_integration(checks['integration']) or checks['game']['mode'] != 'compiled-fork-normal-newtab' or len(checks['game']['passed']) < 11 or not checks['game'].get('full_game') or not checks['game'].get('offline_first_launch_verified') or not checks['game'].get('isolated_principal_verified') or checks['languages']['mode'] != 'compiled-fork-native-languages' or len(checks['languages']['passed']) < 10:
         raise ValueError('Installed integration, game or native-language validation is incomplete')
     checks['tools_workspace'] = json.loads((ROOT / 'work/tools-test-artifacts/results.json').read_text(encoding='utf-8'))
     if len(checks['tools_workspace']['passed']) < 9 or not checks['installed_browser'].get('local_ai_removed'):
@@ -46,16 +47,16 @@ def main():
     if len(checks['newtab_workspace']['passed']) < 9 or checks['external_game']['url'] != 'https://aionendlessrun.vercel.app/' or not checks['external_game']['tls_verification']:
         raise ValueError('New-tab UX and current official game link must pass')
     (DIST / 'release-manifest.json').write_text(json.dumps(evidence, indent=2) + '\n')
-    notes = f'''Fire Axolotl 0.5.0 geliştirici önizlemesi / developer preview
+    notes = f'''Fire Axolotl 0.6.0 geliştirici önizlemesi / developer preview
 
 **Bu kararlı günlük kullanım sürümü değildir. Otomatik güncellemeler kapalıdır.**
 **Not a stable daily-use release. Automatic updates are disabled.**
 
-Aion 0.5 · Aion Endless Run 0.12.0 tam oyun tarayıcının içindedir (Vercel build 7967f676d171a832). Oyunu başlat’a tıkla; ilk açılışta bile internet gerekmez. Oyunun kendi menüsü, dört karakteri, ayarları ve kayıtları vardır. Gizle düğmesi kaldırıldı; Görünüm tercihi ve geri getirme seçeneği korundu. Tam ekran düğmesi var. Oyun tarayıcı verisi izni olmayan ayrı bir yerleşik bileşende çalışır ve güncellemeleri tarayıcı paketleriyle gelir.
+Aion Endless Run 0.12.0 tam oyun tarayıcının içindedir (Vercel build 7967f676d171a832). Oyunu başlat’a tıkla; ilk açılışta bile internet gerekmez. Oyunun kendi menüsü, dört karakteri, ayarları ve kayıtları vardır. Gizle düğmesi kaldırıldı; Görünüm tercihi ve geri getirme seçeneği korundu. Tam ekran düğmesi var. Oyun tarayıcı verisi izni olmayan ayrı bir yerleşik bileşende çalışır ve güncellemeleri tarayıcı paketleriyle gelir.
 
-Aion 0.5 yerel model motorlarını ve cihazda çeviriyi kaldırır. Seçili metin ve altyazı taslaklarını yalnızca seçtiğin HTTPS hizmetine kendin gönderebilirsin. / Local inference and offline translation have been removed. Optional HTTPS translation requires an explicit send action.
+Yerel yapay zekâ motorları, cihazda çeviri ve eski Aion eklentisi kaldırıldı. Global Speed ilk internet bağlantılı açılışta Mozilla Add-ons üzerinden kurulur. Diğer dört eklenti pakete dahildir.
 
-Gerçek Firefox ESR {upstream} derlemesi; ayrı Fire Axolotl kimliği ve profili. Varsayılan koyu görünüm ve üst sekmeler; isteğe bağlı sol/sağ sekmeler, yerleşik Aion/uBlock Origin, konteynerler, video araçları ve yerel karakterler. Ana tarayıcı resmî 103 masaüstü dilini içerir; normal dil seçicisi, Almanca/Japonca/Arapça ve sağdan sola arayüz dahil 10 dil/yeniden başlatma senaryosu geçti. Aion araçlarının ve yeni sekme oyununun dil seçimi ayrıdır.
+Firefox ESR {upstream} tabanlı Fire Axolotl ayrı profil kullanır. Ayarlar → Görünüm üzerinden Chrome veya Firefox sekmelerini ve yer imlerini aktarabilirsin.
 
 | Platform | İndirme / Download | Durum / Status |
 | --- | --- | --- |
@@ -90,9 +91,9 @@ sudo apt install ./fire-axolotl-{version}-linux-amd64.deb
 fire-axolotl-preview
 ```
 
-Başarı kontrolü: pencere Fire Axolotl adıyla açılmalı; yeni profilde sekmeler üstte olmalı ve Aion araç çubuğundan açılabilmeli. Ayarlar → Görünüm yerel sekme/font kontrollerini içerir. Aion ayarlarında Türkçe/İngilizce seçilebilir.
+Yeni profilde üst sekmeleri ve ayrı arama alanını kontrol et. Eklentileri about:addons üzerinden yönetebilirsin.
 
-Verify that Fire Axolotl opens with top tabs and a working Aion toolbar action. Use a new Fire Axolotl profile; do not point this preview at a personal Firefox profile. Close open work before manually changing packages. Package checksums provide integrity information; a project-signed automatic update channel is not implemented.
+Check the top tabs, separate search field and five extensions after the first connected launch. Use a dedicated Fire Axolotl profile.
 
 Yeni sekmede tam Aion Endless Run: Oyunu başlat, sonra oyunun kendi menüsünü kullan. Dil/ses/hareket/kayıtlar oyunun ayarlarından yönetilir. Eski mini oyun rekoru profilde silinmeden saklanır. Native Settings and the game passed installed-browser tests; no temporary add-on is required.
 
@@ -102,7 +103,7 @@ Tam uygulanmış motor kaynağı `fire-axolotl-applied-source.tar.zst`; launcher
 
 Complete applied engine source, separate packaging/launcher source, and AppImage runtime/library source materials accompany the binaries. Runtime/library notices are embedded in both Linux packages. `SHA256SUMS` and `release-manifest.json` record sizes, digests and test evidence. `sha256sum -c SHA256SUMS --ignore-missing` checks the files downloaded into the same directory.
 
-Browser source: `{CONFIG['source_commit']}`. Packaging source: `{release_commit}`. [Successful native build and 11 startup + 34 integration + 4 restart checks](https://github.com/{CONFIG['repository']}/actions/runs/{CONFIG['native_run_id']}). Installer first launch and persistence were checked separately before this publication.
+Browser source: `{CONFIG['source_commit']}`. Packaging source: `{release_commit}`. [Successful native build and startup and integration + 4 restart checks](https://github.com/{CONFIG['repository']}/actions/runs/{CONFIG['native_run_id']}). Installer first launch and persistence were checked separately before this publication.
 
 The built-in release check follows the stable channel; use the Releases page for manual preview downloads. Signed updates, full localization of new Aion strings, real-account Sync, live Netflix/DRM/quality adapters and other mapped features remain incomplete. See [the feature map](https://github.com/{CONFIG['repository']}/blob/{release_commit}/docs/FEATURES.md) and [requirements](https://github.com/{CONFIG['repository']}/blob/{release_commit}/docs/ROADMAP.md). No universal quality-forcing or malware-immunity claim is made. Fire Axolotl is independent of Mozilla.
 '''

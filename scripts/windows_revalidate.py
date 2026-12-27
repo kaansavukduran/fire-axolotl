@@ -31,7 +31,7 @@ def prepare():
     run = json.loads(gh('api', f'repos/{REPO}/actions/runs/{BUILD_RUN}'))
     jobs = json.loads(gh('api', f'repos/{REPO}/actions/runs/{BUILD_RUN}/jobs'))
     validate_build(run, jobs)
-    protected = ['browser', 'branding', 'components.json', 'upstream.json', 'localization.json', 'scripts/localization.py', 'scripts/prepare_source.py', 'scripts/package_extension.py', 'scripts/fetch_components.py']
+    protected = ['browser', 'branding', 'components.json', 'upstream.json', 'localization.json', 'scripts/localization.py', 'scripts/prepare_source.py', 'addons.json', 'scripts/desktop_addons.py', 'scripts/fetch_components.py']
     changed = subprocess.check_output(['git', 'diff', '--name-only', BUILD_COMMIT, 'HEAD', '--', *protected], cwd=ROOT, text=True).strip()
     if changed:
         raise ValueError('Revalidation permits test/workflow changes only; engine inputs changed: ' + changed)
