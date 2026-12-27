@@ -1,3 +1,7 @@
+# 0.5 · Firefox ESR 153.9.0esr
+
+`kaansavukduran/fire-axolotl` deposunda 0.4 sonrası kaynak değişikliği. ONNX, llama.cpp ve Bergamot derleme yolları ile Aion çeviri köprüsü kaldırıldı. HTTPS hizmeti isteğe bağlı kaldı. uBlock Origin 1.78.2 kaynak eşleşmesi ve 103 dilin kataloğu doğrulandı. Yeni motor için eski 153.7 paketlerini kullanma. Önceki sürümlerin etiketleri ve yayın kayıtları korunur. Windows yükseltme testi 0.4 kurulumundan başlar.
+
 # 0.3.1 · Mutlu Aion ve arkadaşları
 
 Windows `v0.3.1-dev.20261110-windows`, Linux `v0.3.1-dev.20261110-linux`; paketleme kaydı `fba6d2aec65b0e5f415d79bf53892510a0975694`. Başarılı yayın akışları Windows42899517402, Linux42899523587. Mevcut88 senaryo, gerçek çeviri/çevrimdışı çıkarım ve Windows0.3.0→0.3.1 profil/özel araç çubuğu koruması geçti.

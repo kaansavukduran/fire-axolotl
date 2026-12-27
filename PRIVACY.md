@@ -35,13 +35,13 @@ Aion'a telemetri, reklam SDK'sı, zorunlu hesap veya otomatik sayfa/ses gönderi
 
 Yedek dosyası parola, geçmiş veya çerez içermez; kullanıcı tarafından kaydedilmiş kişisel metin içerebilir. Yedekleme görünümü gerçek ziyaretleri veya görevleri tamamlandı olarak işaretlemez. / Backups exclude passwords, history and cookies, but may contain personal vocabulary text. Previews do not mark real actions complete.
 
-## Aion0.2 araç çalışma alanı
+## Aion araç çalışma alanı
 
 Açılır panel ve tam sekme çalışma alanı seçilen kaynak sekmenin kimliğini korur. Çeviri taslağı ve sonuç yalnızca tarayıcı oturumunun belleğindeki `storage.session` içinde tutulur; normal ayar yedeğine ve kalıcı diske eklenmez. Seçili metin sağ tık komutuyla bu taslağa alınır; dış çeviri hizmetine otomatik gönderilmez.
 
-Cihazda çeviri düğmesi Firefox'un `about:translations` aracını açar. İlk kullanımda desteklenen dil modelleri indirilebilir; modeller hazır olduğunda çeviri cihazda çalışır. Ayrı bir sohbet modeli paketlenmez. HTTPS hizmetiyle Aion çevirisi ayrı ve isteğe bağlıdır; hizmet ve hedef dil kullanıcı tarafından seçilir.
+0.5 sürümünde tarayıcı yerel model indirme ve çalıştırma yollarını içermez. Aion'dan yerel çeviriyi açan bağlantı kaldırıldı. Önceki profillerin disk önbelleği taranmaz veya silinmez. Seçili metin, yalnızca kullanıcının seçtiği HTTPS hizmetine açık gönderme eylemiyle iletilir. Eski bir çeviri için otomatik dış hizmet kullanılmaz.
 
-Yerel açılış bağlantısı yalnızca kendi `aion@fire-axolotl.browser` kimliğindeki `popup.html` belgesini kabul eder. Sabit `about:translations` adresini açar; çağırandan URL, kod, dosya yolu veya metin kabul etmez. Diğer eklentiler ve web siteleri bu bağlantıyı kullanamaz. Mevcut eklenti izinleri ve imza kontrolleri değiştirilmez.
+The browser excludes the local inference backends and on-device translation. Upgrades leave existing profile files untouched. Aion sends text to the configured HTTPS provider only on explicit submission. There is no automatic cloud fallback.
 
 ## New-tab wallpaper, live game and temporary tabs
 

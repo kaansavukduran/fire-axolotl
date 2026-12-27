@@ -1,3 +1,11 @@
+# 0.5 kaynak doğrulaması
+
+Mozilla ESR 153.9.0esr kaynak arşivi, test tarayıcısı ve 102 ek dilin SHA-512 değerleri doğrulandı. uBlock Origin 1.78.2 yeniden derlendi ve 666 dosya eşleşti. Kaynak yaması aynı ağaçta tekrar uygulanabilir. Standart Firefox'ta çalışan Aion testleri, bağımsız Windows ve Linux motor derlemelerinden ayrı değerlendirilir.
+
+[28 Node ve 52 Python kontrolü](https://github.com/kaansavukduran/fire-axolotl/actions/runs/52185969471) ile [36 gerçek Firefox senaryosu](https://github.com/kaansavukduran/fire-axolotl/actions/runs/52185969506) geçti. Bu testlere yerel model tercihlerinin kilitli olması ve hizmet seçilmediğinde taslağın korunması dahil.
+
+Aşağıdaki yerel çeviri sonuçları eski sürümlere aittir. Yeni sürümde kurulum testleri yerel motorun bulunmadığını denetler.
+
 # 0.3.1 · Mutlu arkadaşlar varsayılan arka planı
 
 Yalnızca varsayılan görsel, varlık makbuzu ve yama sürümü bilgileri değişti. Aynı ormanda Aion, kurt, kuzu ve baykuş normal/gülümseyen ifadelerle birlikte yer alır. Gerçek Türkçe yeni sekmede bütün karakterlerin kontrollerin dışında kaldığı görsel olarak doğrulandı. Görselin hash kontrolü geçti; yeni davranış testi eklenmedi.

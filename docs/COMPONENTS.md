@@ -1,6 +1,6 @@
 # Yerleşik üçüncü taraf bileşenler / Built-in third-party components
 
-## uBlock Origin 1.76.0
+## uBlock Origin 1.78.2
 
 Resmî, değiştirilmemiş Firefox paketi kullanılır. Kimlik `uBlock0@raymondhill.net`; SHA-256, kaynak commit'leri, bütün alt modüller ve lisans `components.json` içinde sabittir. Raymond Hill ve katkıcılarının bildirimleri, uBlock markası, imza dosyaları ve bağımlılık lisansları korunur. Projemize ait bir engelleme motoru olarak sunulmaz.
 
@@ -10,7 +10,7 @@ Use the unmodified official Firefox package, with pinned digest, complete source
 - `scripts/fetch_components.py`, paketi doğrular; beklenmeyen kimliği, bozuk özeti ve güvenli olmayan arşiv girdilerini reddeder. Firefox derlemesi, uBO'yu Aion'dan ayrı bir yerleşik modül olarak ekler. / Validate identity, hash and archive paths before embedding uBO separately from Aion.
 - Paketlenen filtreler, sabitlenmiş uAssets kaynaklarıyla **bayt bayt karşılaştırılır**. Tercih edilen düzenlenebilir filtre kaynakları da arşivdedir. / Compare bundled assets byte for byte with pinned uAssets build inputs; include editable filter sources.
 - `distribution/sources/`, tam ilgili uBO kaynak arşivini, envanteri ve GPL metnini tarayıcı paketiyle birlikte taşır. Kaynak arşivi derleme betiklerini, bütün alt modülleri, uAssets main/prod ağaçlarını ve özgün imzalı paketi içerir. / Ship corresponding source, inventory and GPL text alongside the binary.
-- `scripts/verify_component_source.py`, bu arşivden uBO'yu yeniden üretir. **665 dosya** karşılaştırılır: manifest ayrıştırılmış JSON olarak, diğerleri bayt olarak eşleşir. Mozilla'nın imzaları ve öneri belgesi ayrı tutulur; bunlar proje tarafından yeniden üretilemez. / Rebuild and compare 665 files; Mozilla signing/recommendation data is excluded and manifest serialization formatting is ignored.
+- `scripts/verify_component_source.py`, bu arşivden uBO'yu yeniden üretir. **666 dosya** karşılaştırılır: manifest ayrıştırılmış JSON olarak, diğerleri bayt olarak eşleşir. Mozilla'nın imzaları ve öneri belgesi ayrı tutulur; bunlar proje tarafından yeniden üretilemez. / Rebuild and compare 666 files; Mozilla signing/recommendation data is excluded and manifest serialization formatting is ignored.
 
 ```sh
 python3 scripts/fetch_components.py

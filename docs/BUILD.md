@@ -6,7 +6,13 @@ Kaynak indirme betiği SHA-512 doğrulaması yapar ve dolu hedef dizine çıkart
 
 The source fetcher verifies SHA-512 and refuses non-empty destinations. Review source changes and checksums on every upstream update. A daily Actions job fails when the ESR pin becomes stale; it does not automatically patch or guarantee immediate maintenance.
 
-## Güncel paketler · 2026-11-10
+## 0.5 kaynak derlemesi
+
+ESR 153.9.0esr için temiz kaynak ve nesne dizini kullan. `browser/native/no-local-ai.patch` ONNX ve llama.cpp için derleme girdilerini, WebIDL bağlantılarını, model çalıştıran işçileri ve Bergamot çeviri motorunu çıkarır. Ortak Firefox modüllerinin kullandığı arayüzler korunur. Motor oluşturma ve model indirme çağrıları reddedilir. `AIControls` ve kilitli tercihler, eski profillerde de ilgili araçları kapatır. Kullanıcının profil dosyaları silinmez.
+
+Kaynak hazırlığı için Git gerekir. ESR güncellemelerinde yamayı yeni arşivle iki kez dene. `tests/native_no_local_ai.py` kontrolleri derlenen tarayıcıda, kurulumda ve Windows yükseltmesinde çalışır. 0.4 yayın kayıtları tarihsel derlemelere aittir. Yeni bir dağıtım için önce güncel motoru derle ve doğrula.
+
+## Önceki paketler · 2026-11-10
 
 ESR 153.7.0esr Windows x64 ve Linux x86_64 önizlemeleri yayımlandı. [Windows doğrulama/yayın](https://github.com/kaansavukduran/fire-axolotl/actions/runs/42849921106), [Linux doğrulama/yayın](https://github.com/kaansavukduran/fire-axolotl/actions/runs/42849928004). Motor kaynakları ayrı tam arşivlerle; 102 özgün ek dil, katalog, MPL ve türetme betikleri `fire-axolotl-localization-source.zip` ile birlikte sunulur. Ana tarayıcıda 103 dil vardır. Güncel indirmeler [README](../README.md) içindedir; aşağıdaki ilk aktarım bölümü tarihseldir.
 

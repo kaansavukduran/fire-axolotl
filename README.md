@@ -8,7 +8,13 @@ Firefox ESR kaynak kodunu temel alan, Aion karakteriyle kişiselleştirilen ücr
 
 Free browser project based on Firefox ESR source, with an Aion companion. Fire Axolotl is not officially associated with Mozilla or its products. Firefox is a trademark of the Mozilla Foundation.
 
-**Durum / Status: ESR 153.7.0esr tabanlı Windows x64 ve Linux x86_64 geliştirici ön sürümleri yayımlandı. Kararlı günlük kullanım sürümü değildir; Authenticode imzası ve otomatik güncelleme yoktur. / Published developer previews; unsigned, automatic updates disabled.**
+**Kaynak sürümü 0.5.0 · Firefox ESR 153.9.0esr · uBlock Origin 1.78.2**
+
+Bu dalda tarayıcının yerel model motorları ve cihazda çeviri kaldırıldı. Aion'da metin çevirisi için isteğe bağlı bir HTTPS hizmeti seçebilirsin. Metin yalnızca gönder düğmesine bastığında iletilir. Tarayıcının 103 dil desteği, video ve altyazı araçları, karakterleri, konteynerleri ve paketli oyunu korunur.
+
+**Eski indirmeler** aşağıdaki 0.4 paketleridir. ESR 153.7 kullanırlar ve yerel çeviriyi içerirler. Güncel kaynak değişiklikleri için yeni bir tarayıcı derlemesi gerekir. Bu imzasız ön sürümlerde otomatik güncelleme yoktur.
+
+**Source only.** The historical 0.4 downloads below still include on-device translation. Build the browser from this branch for the updated engine and removal of local inference. Installing the developer add-on alone cannot change Firefox's engine.
 
 [Windows x64 Setup.exe indir](https://github.com/kaansavukduran/fire-axolotl/releases/download/v0.4.0-dev.20261111-windows/fire-axolotl-0.4.0-dev.20261111.1-windows-x86_64-Setup.exe) · [Windows sürüm notları](https://github.com/kaansavukduran/fire-axolotl/releases/tag/v0.4.0-dev.20261111-windows) · [Linux AppImage / Ubuntu .deb](https://github.com/kaansavukduran/fire-axolotl/releases/tag/v0.4.0-dev.20261111-linux)
 
@@ -18,9 +24,7 @@ Yeni profilde koyu görünüm ve **üst sekmeler** bulunur. Ayarlar'dan üst/sol
 
 Aion **0.4**: Aion Endless Run **0.12.0 tam oyun** yeni sekmenin içindedir. **Oyunu başlat** düğmesine tıkla; ilk açılışta bile internet gerekmez. **Tam ekran**, dört karakter ve oyunun kendi ayarları/kayıtları vardır. Sağ üstte **Gizle** düğmesi kaldırıldı; yanlışlıkla gizlenen oyun yeni sekmeden veya Görünüm ayarından geri getirilir. Mutlu Aion ve arkadaşları arka planı, üst sekmeler, ayrı arama, yer imleri ve geçici sekme aracı korunur. [Paketli sürüm, kaynak ve çalışma gereksinimleri](docs/BUNDLED_GAME.md).
 
-0.2 araçları korunur: 760px panel, tam sekme araç alanı, sağ tıkla konteyner açma ve görünür cihazda çeviri düğmesi. **Aion → Çeviri → Cihazda çeviri aracını aç** yolunu izle; dil modelleri ilk kullanımda indirilir. Ayrı sohbet modeli kurulu değildir.
-
-Her iki platformda kurulu tarayıcı üzerinde **70 mevcut + 9 araç + 9 yeni sekme senaryosu**, ayrıca gerçek İngilizce–Türkçe çıkarım ve internet kapalıyken yeni metin çevirisi geçti. Windows'ta gerçek 0.3.1 Setup → 0.4.0 Setup yükseltmesinde sentetik parola, yer imi, konteyner, kelimeler, karakter PNG'si ve ayarlar korundu. Windows oyun deneyi, hosted CI makinesinde Microsoft CPU WARP test profiliyle yapıldı; dağıtılan grafik tercihleri Firefox varsayılanlarıdır. Bu elle kurulum testidir; imzalı otomatik güncelleme değildir. [Doğrulama ve sınırlar](docs/VALIDATION.md) · [Kullanım kılavuzu](docs/QUICK_START.md).
+**Aion → Çeviri** bölümünde seçili metni veya altyazı satırını incele. Dış hizmet seçmediysen metni gönderemezsin. Kelime kaydetmek için hizmet gerekmez. [Kullanım kılavuzu](docs/QUICK_START.md) · [Doğrulama ve sınırlar](docs/VALIDATION.md)
 
 [Çalışan arayüzün ekran görüntüleri / Screenshots of the running interface](docs/UI_PREVIEW.md)
 
@@ -54,7 +58,7 @@ Bütün tarayıcı isteklerinin durumu ve sırası: [İstek takibi / Requirement
 
 ## Modülü kaynak kodundan dene / Try the companion from source
 
-Tam tarayıcı için yukarıdaki Release bağlantısını kullan. Aşağıdaki adımlar yalnızca modül geliştirme içindir. / For the complete browser use the release above. The following steps are for module development only.
+0.5 tarayıcısı için aşağıdaki kaynak derleme adımlarını izle. Aşağıdaki adımlar yalnızca modül geliştirme içindir. / For the complete 0.5 browser, follow the source build steps below. The following steps are for module development only.
 
 Python 3.12 ve Node.js 22 veya daha yenisi gerekir. / Requires Python 3.12 and Node.js 22 or newer.
 
@@ -81,8 +85,8 @@ Geçici yükleme Firefox kapanınca kaldırılır. Bu yöntem sekme yerleşimi k
 
 ```sh
 python3 scripts/fetch_source.py
-python3 scripts/prepare_source.py work/upstream/firefox-153.7.0
-cd work/upstream/firefox-153.7.0
+python3 scripts/prepare_source.py work/upstream/firefox-153.9.0
+cd work/upstream/firefox-153.9.0
 ./mach bootstrap --application-choice browser --no-system-changes
 ./mach build
 ./mach run

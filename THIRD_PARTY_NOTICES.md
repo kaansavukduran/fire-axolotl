@@ -16,7 +16,7 @@ Windows düzeltme paketindeki Microsoft runtime dosyaları değiştirilmeden, ke
 
 ## Mozilla Firefox / Gecko
 
-Upstream: https://archive.mozilla.org/pub/firefox/releases/153.7.0esr/source/firefox-153.7.0esr.source.tar.xz
+Upstream: https://archive.mozilla.org/pub/firefox/releases/153.9.0esr/source/firefox-153.9.0esr.source.tar.xz
 
 Mozilla source code is primarily under Mozilla Public License 2.0, with additional component licenses. The complete pinned source retains its `LICENSE`, `browser/LICENSE`, `about:license` resources, copyright headers and third-party notices. This overlay does not relicense those components or remove the source notices. Modified files remain available with the overlay and exact upstream source reference.
 
@@ -46,7 +46,7 @@ Bitwarden, DeepL, DuckDuckGo, Enhancer for YouTube, Firefox Multi-Account Contai
 
 ## uBlock Origin
 
-uBlock Origin 1.76.0, Copyright Raymond Hill and contributors, GPL-3.0-or-later. The unmodified official signed Firefox package is fetched and hash-verified at build time, separately from the MPL-licensed Aion companion. `components.json` pins its package, source, submodules and uAssets revisions. The native distribution includes complete corresponding source and retained component/list/library/font notices in `distribution/sources/`. See [COMPONENTS.md](docs/COMPONENTS.md) for reproduction and network/permission details. Its authors do not endorse Fire Axolotl.
+uBlock Origin 1.78.2, Copyright Raymond Hill and contributors, GPL-3.0-or-later. The unmodified official signed Firefox package is fetched and hash-verified at build time, separately from the MPL-licensed Aion companion. `components.json` pins its package, source, submodules and uAssets revisions. The native distribution includes complete corresponding source and retained component/list/library/font notices in `distribution/sources/`. See [COMPONENTS.md](docs/COMPONENTS.md) for reproduction and network/permission details. Its authors do not endorse Fire Axolotl.
 
 ## Companion artwork
 
