@@ -64,5 +64,65 @@
   },
   "newtabGameSettings": {
     "message": "Dil, ses, hareket ve oyun kayıtları için oyunun kendi Ayarlar menüsünü kullan."
+  },
+  "importTitle": {
+    "message": "Sekmeleri ve yer imlerini aktar"
+  },
+  "importHelp": {
+    "message": "Son kaydedilen oturumdaki web sayfalarını yeni pencerelerde açar. Gizli pencereler, tarayıcı içi sayfalar, çerezler ve parolalar aktarılmaz. Açık tarayıcıdaki en son değişiklikler henüz kaydedilmemiş olabilir."
+  },
+  "importSource": {
+    "message": "Kaynak"
+  },
+  "importChoose": {
+    "message": "Tarayıcı seç"
+  },
+  "importFile": {
+    "message": "Sekme ve yer imi dosyası (.json)"
+  },
+  "importProfile": {
+    "message": "Profil veya dosya"
+  },
+  "importBrowse": {
+    "message": "Profil klasörü veya aktarım dosyası seç"
+  },
+  "importTabs": {
+    "message": "Pencereler ve açık sekmeler"
+  },
+  "importBookmarks": {
+    "message": "Yer imleri ve klasörler"
+  },
+  "importPreview": {
+    "message": "Önizle"
+  },
+  "importRun": {
+    "message": "İçe aktar"
+  },
+  "importWait": {
+    "message": "Hazırlanıyor…"
+  },
+  "importError": {
+    "message": "Kaynak okunamadı. Profil klasörünü veya aktarım dosyasını kontrol et."
+  },
+  "importPartial": {
+    "message": "Aktarım yarıda kaldı. Yeniden denemeden önce eklenen sekmeleri ve yer imlerini kontrol et."
+  },
+  "importMissing": {
+    "message": "Profil bulunamadı. Profil klasörünü elle seçebilirsin."
+  },
+  "importSummary": {
+    "message": "{0} pencere, {1} sekme, {2} yer imi"
+  },
+  "importNoTabs": {
+    "message": "Oturum okunamadı. Açık tarayıcıda Fire Axolotl Export ile JSON oluşturup kaynak olarak dosyayı seçebilirsin."
+  },
+  "importNoMarks": {
+    "message": "Yer imleri okunamadı. Kaynak tarayıcıyı kapatıp tekrar dene."
+  },
+  "importConfirm": {
+    "message": "Yalnızca güvendiğin kaynakları aktar. Siteler açılacak ve yer imleri mevcut listeye eklenecek. Tekrar aktarmak kopyalar oluşturabilir."
+  },
+  "importDone": {
+    "message": "Aktarım tamamlandı."
   }
 }

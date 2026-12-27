@@ -23,7 +23,7 @@ ROOT = Path(__file__).resolve().parents[1]
 import sys
 sys.path.insert(0, str(ROOT / 'scripts'))
 from desktop_addons import stage
-from desktop_checks import check_addons, check_toolbar
+from desktop_checks import check_addons, check_toolbar, check_transfer
 NATIVE = bool(os.environ.get('AION_NATIVE_BINARY'))
 ARTIFACTS = ROOT / ('work/native-e2e-artifacts' if NATIVE else 'work/test-artifacts')
 ARTIFACTS.mkdir(parents=True, exist_ok=True)
@@ -186,6 +186,9 @@ try:
     record('Shipped policies lock local inference and model-backed tools off')
     record('Shipped privacy policy disables telemetry and sponsored content while preserving Mozilla account capability')
     driver.set_context('content')
+    driver.set_context('chrome')
+    check_transfer(driver, record, NATIVE, f'http://127.0.0.1:{server.server_port}')
+    driver.set_context('content')
     driver.get('about:preferences')
     wait.until(lambda d: d.find_element(By.ID, 'mainPrefPane'))
     # Upstream Firefox does not contain our chrome resources. Supply only those
@@ -228,6 +231,9 @@ try:
             wait.until(lambda d: physical_side(d) == side)
         driver.set_context('content')
         record(f'Native {side} tab position through the {"compiled" if NATIVE else "injected source"} control and real browser layout')
+    assert driver.find_element(By.ID,'ax-source').is_displayed()
+    assert not driver.find_element(By.ID,'ax-run').is_enabled()
+    record('Import available in preferences and requires a preview')
     preferences_handle = driver.current_window_handle
     driver.set_context('chrome')
     driver.set_context('content')

@@ -64,5 +64,65 @@
   },
   "newtabGameSettings": {
     "message": "Use Settings inside the game for language, sound, motion and game records."
+  },
+  "importTitle": {
+    "message": "Import tabs and bookmarks"
+  },
+  "importHelp": {
+    "message": "Open web pages from the last saved session in new windows. Private windows, internal pages, cookies and passwords are excluded. Recent changes in an open browser might not be saved yet."
+  },
+  "importSource": {
+    "message": "Source"
+  },
+  "importChoose": {
+    "message": "Choose a browser"
+  },
+  "importFile": {
+    "message": "Tabs and bookmarks file (.json)"
+  },
+  "importProfile": {
+    "message": "Profile or file"
+  },
+  "importBrowse": {
+    "message": "Choose profile folder or transfer file"
+  },
+  "importTabs": {
+    "message": "Windows and open tabs"
+  },
+  "importBookmarks": {
+    "message": "Bookmarks and folders"
+  },
+  "importPreview": {
+    "message": "Preview"
+  },
+  "importRun": {
+    "message": "Import"
+  },
+  "importWait": {
+    "message": "Preparing…"
+  },
+  "importError": {
+    "message": "Could not read the source. Check the profile folder or transfer file."
+  },
+  "importPartial": {
+    "message": "Import interrupted. Check added tabs and bookmarks before retrying."
+  },
+  "importMissing": {
+    "message": "No profiles found. Choose a profile folder manually."
+  },
+  "importSummary": {
+    "message": "Windows {0}, tabs {1}, bookmarks {2}"
+  },
+  "importNoTabs": {
+    "message": "Could not read the session. Use Fire Axolotl Export in the open browser, then choose the exported JSON as your source."
+  },
+  "importNoMarks": {
+    "message": "Could not read bookmarks. Close the source browser and try again."
+  },
+  "importConfirm": {
+    "message": "Only import trusted sources. Sites will open and bookmarks will be appended. Repeating an import can create duplicates."
+  },
+  "importDone": {
+    "message": "Import complete."
   }
 }
