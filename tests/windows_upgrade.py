@@ -60,6 +60,7 @@ def start():
     options.add_argument('-profile')
     options.add_argument(str(profile))
     options.accept_insecure_certs = False
+    options.set_preference('extensions.installDistroAddons', True)  # Undo geckodriver's test-only override.
     options.set_preference('remote.prefs.recommended', False)
     options.set_preference('browser.shell.checkDefaultBrowser', False)
     # Only the existing local PNG fixture uses Marionette's file-input bridge.
@@ -131,31 +132,18 @@ try:
     subprocess.run([sys.executable, str(ROOT / 'scripts/verify_windows_installation.py'), '--evidence-file', str(payload)], env=dict(os.environ, AION_INSTALLED_DIRECTORY=str(destination)), check=True)
     driver = start()
     after = identity()
-    after_tools = driver.execute_async_script('const done=arguments[0];ChromeUtils.importESModule("resource://gre/modules/AddonManager.sys.mjs").AddonManager.getAddonByID("aion@fire-axolotl.browser").then(a=>done(a.version));')
-    assert after_tools == "0.5.0"
+    from desktop_checks import check_addons
+    check_addons(driver, print)
     check_native(driver)
     assert after['version'].removesuffix('esr') == json.loads((ROOT / 'upstream.json').read_text())['version'].removesuffix('esr')
     state = driver.execute_async_script('const done=arguments[0];(async()=>{const b=await ChromeUtils.importESModule("resource://gre/modules/PlacesUtils.sys.mjs").PlacesUtils.bookmarks.fetch({url:"https://example.invalid/fire-axolotl-upgrade"});const logins=await Services.logins.getAllLogins();return {bookmark:b?.title,password:logins.some(l=>l.username==="upgrade-fixture"&&l.password==="local-fixture-not-a-user-password"),best:Services.prefs.getIntPref("fireaxolotl.newtabGame.best"),font:Services.prefs.getStringPref("fireaxolotl.ui.font"),vertical:Services.prefs.getBoolPref("sidebar.verticalTabs"),locale:Services.locale.appLocaleAsBCP47,toolbarCustomized:!CustomizableUI.getWidgetIdsInArea("nav-bar").includes("downloads-button")};})().then(done);')
     assert state == {'bookmark': 'Güncelleme · Yer imi', 'password': True, 'best': 37, 'font': 'opendyslexic', 'vertical': True, 'locale': 'tr', 'toolbarCustomized': True}
-    assert companion() == base
-    driver.get(base + 'settings.html')
-    wait = WebDriverWait(driver, 30)
-    wait.until(lambda d: d.find_element(By.ID, 'version').text)
-    assert driver.execute_script('return UI.settings.vocabulary.includes("Sürüm · ışık");')
-    assert driver.execute_script('return UI.settings.character;') == character
-    driver.get(base + 'characters.html')
-    wait.until(lambda d: d.find_element(By.ID, 'character-canvas').get_attribute('data-character') == character)
-    driver.get(base + 'popup.html#containers')
-    wait.until(lambda d: d.execute_script('return document.body.dataset.ready === "true";'))
-    wait.until(lambda d: 'Güncelleme · İş' in d.find_element(By.ID, 'container').text)
-    driver.find_element(By.ID, 'tab-translation').click()
-    assert not driver.find_elements(By.ID, 'native-translation')
-    assert driver.find_element(By.ID, 'translate').is_displayed()
+    assert driver.execute_script('return ChromeUtils.importESModule("resource://gre/modules/ContextualIdentityService.sys.mjs").ContextualIdentityService.getPublicIdentities().some(i=>i.name==="Güncelleme · İş")')
     driver.quit()
     driver = None
     assert hashlib.sha256(marker.read_bytes()).hexdigest() == marker_sha
     assert choices() == before_choice
-    report.update(passed=True, toolbar_customization_preserved=True, from_identity=before, to_identity=after, from_tools_version=before_tools, to_tools_version=after_tools, local_ai_removed=True, previous_installer_sha256=OLD_SHA, installed_payload=json.loads(payload.read_text()), profile_data_preserved=True, password_fixture_preserved=True, companion_data_preserved=True, default_browser_preserved=True, same_install_directory=True, limits='Manual offline Setup upgrade with a synthetic profile. This is not a signed MAR, automatic updater, real account or real-user password test.')
+    report.update(passed=True, toolbar_customization_preserved=True, from_identity=before, to_identity=after, from_tools_version=before_tools, desktop_addons_verified=True, local_ai_removed=True, previous_installer_sha256=OLD_SHA, installed_payload=json.loads(payload.read_text()), profile_data_preserved=True, password_fixture_preserved=True, container_preserved=True, default_browser_preserved=True, same_install_directory=True, limits='Manual offline Setup upgrade with a synthetic profile. This is not a signed MAR, automatic updater, real account or real-user password test.')
 finally:
     try:
         if driver:

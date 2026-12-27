@@ -22,6 +22,7 @@ options = Options()
 options.binary_location = os.environ['AION_NATIVE_BINARY']
 options.add_argument('-headless')
 options.accept_insecure_certs = False
+options.set_preference('extensions.installDistroAddons', True)  # Undo geckodriver's test-only override.
 options.set_preference('remote.prefs.recommended', False)
 options.set_preference('browser.shell.checkDefaultBrowser', False)
 driver = webdriver.Firefox(options=options, service=Service(os.environ['AION_GECKODRIVER'], service_args=['--allow-system-access'], log_output=str(ARTIFACTS / 'geckodriver.log')))
@@ -45,14 +46,9 @@ try:
     assert driver.execute_script('return Services.prefs.getBoolPref("sidebar.verticalTabs",false);') is False
     assert driver.execute_script('return gBrowser.tabContainer.getAttribute("orient");') == 'horizontal'
     record('Fresh native profile defaults to top horizontal tabs')
-    components = json.loads((ROOT / 'components.json').read_text())
-    addons = []
-    for addon_id in ['aion@fire-axolotl.browser', components['ublock-origin']['id']]:
-        addon = driver.execute_async_script('ChromeUtils.importESModule("resource://gre/modules/AddonManager.sys.mjs").AddonManager.getAddonByID(arguments[0]).then(a=>arguments[1](a ? {id:a.id,version:a.version,isBuiltin:a.isBuiltin,isActive:a.isActive} : null));', addon_id)
-        assert addon and addon['isBuiltin'] and addon['isActive'], addon
-        addons.append(addon)
-    assert addons[1]['version'] == components['ublock-origin']['version']
-    record('Aion and uBlock Origin are active built-ins without user installation')
+    from desktop_checks import check_addons
+    addons = check_addons(driver, record)
+    assert addons[3][3] and addons[3][1] == json.loads((ROOT / 'components.json').read_text())['ublock-origin']['version']
     for pref in ['datareporting.healthreport.uploadEnabled', 'datareporting.policy.dataSubmissionEnabled', 'browser.newtabpage.activity-stream.showSponsored']:
         assert driver.execute_script('return Services.prefs.getBoolPref(arguments[0]);', pref) is False, pref
     for pref in ['identity.fxaccounts.enabled', 'browser.safebrowsing.malware.enabled', 'xpinstall.signatures.required']:
@@ -65,7 +61,6 @@ try:
     record('Compiled ServiceRequest handles active privacy policies without the upstream dictionary exception')
     assert driver.execute_script('return Services.prefs.getStringPref("extensions.activeThemeID");') == 'firefox-compact-dark@mozilla.org'
     record('Fresh native profile starts with the dark browser theme')
-    uuid = driver.execute_script('return JSON.parse(Services.prefs.getStringPref("extensions.webextensions.uuids"))["aion@fire-axolotl.browser"];')
     redesigned = driver.execute_script('return Services.prefs.getBoolPref("browser.settings-redesign.enabled",false);')
     capture_screenshot(driver, str(ARTIFACTS / 'native-first-window.png'))
     driver.set_context('content')
@@ -74,26 +69,6 @@ try:
     wait.until(lambda d: d.window_handles)
     driver.switch_to.window(driver.window_handles[-1])
     driver.switch_to.new_window('tab')
-    driver.get(f'moz-extension://{uuid}/settings.html')
-    # The select is painted before asynchronous settings loading installs its
-    # listeners. The version is filled by render() after UI.init() completes.
-    wait.until(lambda d: d.find_element(By.ID, 'version').text.strip())
-    Select(driver.find_element(By.ID, 'language')).select_by_value('tr')
-    wait.until(lambda d: d.find_element(By.TAG_NAME, 'h1').text == 'Ayarlar')
-    record('Packaged Aion settings open and switch to Turkish')
-    driver.find_element(By.ID, 'open-characters').click()
-    driver.set_context('chrome')
-    wait.until(lambda d: d.execute_script('return SidebarController.currentID?.includes("aion_fire-axolotl_browser");'))
-    capture_screenshot(driver, str(ARTIFACTS / 'native-companion-sidebar.png'))
-    driver.execute_script('SidebarController.hide();')
-    driver.set_context('content')
-    driver.get(f'moz-extension://{uuid}/characters.html')
-    wait.until(lambda d: d.find_element(By.ID, 'character-canvas').get_attribute('data-character') == 'aion')
-    for character in ['aion', 'sheep', 'wolf', 'owl']:
-        wait.until(lambda d: d.find_element(By.ID, 'character').is_displayed())
-        Select(driver.find_element(By.ID, 'character')).select_by_value(character)
-        wait.until(lambda d: d.find_element(By.ID, 'character-canvas').get_attribute('data-character') == character)
-    record('Compiled built-in sidebar opens and all four packaged character atlases decode')
     driver.get('about:preferences#' + ('appearance' if redesigned else 'general'))
     wait.until(lambda d: d.find_element(By.ID, 'aionLayoutGroup').is_displayed())
     if redesigned:

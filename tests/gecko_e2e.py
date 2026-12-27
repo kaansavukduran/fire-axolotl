@@ -42,6 +42,7 @@ if not NATIVE:
 options.binary_location = str(runtime_copy / original_binary.name)
 options.add_argument('-headless')
 options.accept_insecure_certs = False
+options.set_preference('extensions.installDistroAddons', True)  # Undo geckodriver's test-only override.
 options.set_preference('remote.prefs.recommended', False)
 # Exercise normal animation and reduced motion explicitly in this test profile;
 # Windows CI can inherit an OS preference that disables animations by default.

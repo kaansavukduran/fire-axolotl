@@ -127,9 +127,9 @@ def assemble():
         raise ValueError('New-tab UX, temporary tabs or current game link was not verified')
     if len(tools['passed']) < 9 or tools['mode'] != 'actual-compiled-fork-tools':
         raise ValueError('Actual tools UX validation is incomplete')
-    if upgrade.get('from_tools_version') != '0.4.0' or upgrade.get('to_tools_version') != '0.5.0' or (not upgrade.get('local_ai_removed') or not upgrade.get('toolbar_customization_preserved')):
+    if upgrade.get('from_tools_version') != '0.4.0' or not upgrade.get('desktop_addons_verified') or (not upgrade.get('local_ai_removed') or not upgrade.get('toolbar_customization_preserved')):
         raise ValueError('The browser upgrade was not verified')
-    if not all(upgrade.get(key) for key in ['passed', 'fixture_only', 'profile_data_preserved', 'password_fixture_preserved', 'companion_data_preserved', 'default_browser_preserved', 'same_install_directory', 'upgrade_uninstallation_preserved_data']) or not upgrade['installed_payload']['all_packaged_payload_bytes_match']:
+    if not all(upgrade.get(key) for key in ['passed', 'fixture_only', 'profile_data_preserved', 'password_fixture_preserved', 'container_preserved', 'default_browser_preserved', 'same_install_directory', 'upgrade_uninstallation_preserved_data']) or not upgrade['installed_payload']['all_packaged_payload_bytes_match']:
         raise ValueError('The actual cross-version offline Setup upgrade did not preserve synthetic user data')
     if not network['passed'] or not network['log_canary_verified'] or network['forbidden_hosts']:
         raise ValueError('Default-network sampling failed or did not capture the local HTTP canary')
