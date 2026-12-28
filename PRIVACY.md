@@ -2,6 +2,12 @@
 
 Fire Axolotl 0.6 yerel model motorlarını ve eski yardımcı eklentiyi içermez. Önceki profil dosyaları elle silinmez.
 
+## Android önizlemesi
+
+Açık sekmeler ve yer imleri cihazdaki uygulama alanına kaydedilir. İçe aktarmak için seçtiğin JSON dosyasındaki adresler ve yer imleri cihazda okunur. Siteleri açtığında o sitelere, adres çubuğundan arama yaptığında Google'a, görsel araması yaptığında seçtiğin sağlayıcıya istek gider. Eklentiler filtre listelerini güncelleyebilir. Global Speed kurulumu kullanıcı isteği üzerine Mozilla Add-ons üzerinden başlar. [Android kılavuzu](docs/ANDROID.md)
+
+## Masaüstü
+
 153.7 derlemesinin yeni profilinde yerel HTTP kontrol isteği ve ardından 30 saniyelik normal yeni sekme örneği alındı. Bilinen telemetri/çalışma/sponsor uçlarına girişim görülmedi. Buna karşılık Mozilla Remote Settings ve varlık sunucuları, sistem eklentisi güncelleme kontrolü, bağlantı kontrolü, ülke belirleme ve push hizmetleri ile uBlock Origin filtre listelerine bağlantı girişimleri görüldü. Bunlar korunmuş arka plan işlevleridir; **Mozilla'ya hiç bağlantı yok** iddiası kullanılmaz. Test girişimleri saptar; isteklerin teslim edildiğini veya sonraki zamanlanmış trafiğin bulunmadığını kanıtlamaz. Ham HTTP günlükleri profil/başlık bilgisi içerebildiği için yayımlanmaz; raporda yalnızca sınırlandırılmış, sorgu parametreleri çıkarılmış uçlar bulunur. İlk yayın raporunun adres listesi HTTP yanıt başlıklarındaki URL referanslarını da içerir; her kayıt gerçek bağlantı girişimi değildir. Yeni denetim yalnızca kanalın `uri=` alanlarını sayar; yanıt başlığında ilan edilen raporlama adresinden veri gönderildiği sonucu çıkarılmaz.
 
 The installed-build network gate samples startup/new-tab attempts for 30 seconds and verifies its recorder with a real local canary. It is bounded evidence, not a complete traffic audit or a zero-contact guarantee. Security, settings, connectivity and component/filter services can still connect in the background.

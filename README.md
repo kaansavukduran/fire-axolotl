@@ -1,16 +1,28 @@
 # Fire Axolotl
 
-**[İndir · GitHub Releases](https://github.com/kaansavukduran/fire-axolotl/releases)**
+## İndir
 
-[Windows 0.4 · Setup.exe](https://github.com/kaansavukduran/fire-axolotl/releases/download/v0.4.0-dev.20261111-windows/fire-axolotl-0.4.0-dev.20261111.1-windows-x86_64-Setup.exe) · [Ubuntu 0.4 · .deb](https://github.com/kaansavukduran/fire-axolotl/releases/download/v0.4.0-dev.20261111-linux/fire-axolotl-0.4.0-dev.20261111.1-linux-amd64.deb) · [Linux 0.4 · AppImage](https://github.com/kaansavukduran/fire-axolotl/releases/download/v0.4.0-dev.20261111-linux/fire-axolotl-0.4.0-dev.20261111.1-linux-x86_64.AppImage)
+| Cihaz | Kurulum dosyası | Sürüm |
+| --- | --- | --- |
+| Android telefon | **[APK indir](https://github.com/kaansavukduran/fire-axolotl/releases/download/v0.6.0-android-preview.1/Fire-Axolotl-0.6.0-preview.1-Android.apk)** · 170 MiB | 0.6.0 önizleme · Android 8 ve üzeri, ARM64 veya ARMv7 |
+| Windows 64 bit | [Setup.exe indir](https://github.com/kaansavukduran/fire-axolotl/releases/download/v0.4.0-dev.20261111-windows/fire-axolotl-0.4.0-dev.20261111.1-windows-x86_64-Setup.exe) | 0.4 · Eski sürüm |
+| Linux 64 bit | [Ubuntu / Debian .deb indir](https://github.com/kaansavukduran/fire-axolotl/releases/download/v0.4.0-dev.20261111-linux/fire-axolotl-0.4.0-dev.20261111.1-linux-amd64.deb) · [AppImage indir](https://github.com/kaansavukduran/fire-axolotl/releases/download/v0.4.0-dev.20261111-linux/fire-axolotl-0.4.0-dev.20261111.1-linux-x86_64.AppImage) | 0.4 · Eski sürüm |
 
-0.4 eski bir geliştirici önizlemesidir. Günlük kullanım için önerilmez.
+**Telefonda** APK'yı indir, İndirilenler'den aç ve **Yükle → Aç** adımlarını izle. Android izin isterse yalnızca indirdiğin uygulamaya bu kaynaktan yükleme izni ver. Kurulumdan sonra izni kapatabilirsin.
+
+**Bilgisayarda** 0.4 paketleri eski motoru kullanır ve 0.6'daki değişiklikleri içermez. Günlük kullanım için önerilmez.
+
+[Tüm sürümler](https://github.com/kaansavukduran/fire-axolotl/releases) · [Android kurulumu ve sekme aktarımı](docs/ANDROID.md) · [Bilgisayarda kurulum ve aktarım](docs/QUICK_START.md)
+
+## Android 0.6.0
+
+GeckoView tabanlı Android önizlemesi açık sekmeleri ve yer imlerini cihazda saklar. uBlock Origin ve Search by Image kurulu gelir. Global Speed'i **☰ → Eklentiler** bölümünden yükleyebilirsin. Temporary Containers ve Multi-Account Containers yalnızca masaüstü sürümünde bulunur.
+
+## Masaüstü 0.6.0 · Firefox ESR 153.9.0esr
 
 <img src="branding/icon-256.png" width="112" height="112" alt="Fire Axolotl">
 
-**0.6.0 kaynak sürümü · Firefox ESR 153.9.0esr**
-
-Fire Axolotl, Firefox ESR tabanlı bağımsız bir masaüstü tarayıcısıdır. Mozilla ile resmî bir bağı yoktur. [Eski 0.4 kurulum paketleri](https://github.com/kaansavukduran/fire-axolotl/releases) bu değişiklikleri içermez.
+Fire Axolotl bağımsız bir tarayıcıdır. Mozilla ile resmî bir bağı yoktur. Aşağıdaki özellikler masaüstü kaynak sürümüne aittir.
 
 [Kurulum ve aktarım kılavuzu](docs/QUICK_START.md) · [Eklentiler ve sürümleri](docs/ADDONS.md) · [Derleme](docs/BUILD.md)
 
