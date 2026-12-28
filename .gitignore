@@ -8,3 +8,10 @@ __pycache__/
 *.key
 .env*
 !.env.example
+android/.gradle/
+android/build/
+android/local.properties
+*.jks
+*.p12
+*.keystore
+*.apk

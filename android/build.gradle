@@ -1,0 +1,42 @@
+plugins { id 'com.android.application' version '9.5.3' }
+
+android {
+    namespace = 'org.fireaxolotl.browser'
+    compileSdk { version = release(37) { minorApiLevel = 2 } }
+    buildToolsVersion = '37.0.0'
+    defaultConfig {
+        applicationId = 'org.fireaxolotl.browser'
+        minSdk = 26
+        targetSdk = 36
+        versionCode = 60001
+        versionName = '0.6.0-preview.1'
+        ndk { abiFilters.addAll((findProperty('targetAbis') ?: 'arm64-v8a,armeabi-v7a').split(',').toList()) }
+    }
+    packaging {
+        jniLibs {
+            useLegacyPackaging = true
+            keepDebugSymbols += ['**/*.so']
+        }
+        resources { excludes += ['META-INF/DEPENDENCIES'] }
+    }
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation 'org.mozilla.geckoview:geckoview:162.0.20261218144139'
+}
+
+configurations { engineSource { transitive = false } }
+dependencies { engineSource 'org.mozilla.geckoview:geckoview:162.0.20261218144139@aar' }
+
+def assetsDir = layout.buildDirectory.dir('generated/axolotl/assets')
+tasks.register('prepareBrowserAssets', Exec) {
+    inputs.files(configurations.engineSource, '../scripts/android_assets.py', '../scripts/desktop_addons.py', '../addons.json')
+    outputs.dir(assetsDir)
+    commandLine 'python3', '../scripts/android_assets.py', configurations.engineSource.singleFile, assetsDir.get().asFile
+}
+android.sourceSets.main.assets.srcDir(assetsDir.get().asFile)
+tasks.named('preBuild') { dependsOn('prepareBrowserAssets') }

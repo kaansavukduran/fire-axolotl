@@ -1,0 +1,41 @@
+name: Android browser and emulator
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['android/**', 'scripts/android_assets.py', 'tests/android_smoke.py', '.github/workflows/android.yml', 'addons.json']
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Prepare Android SDK and Gradle
+        run: |
+          sdkmanager "platforms;android-37.2" "build-tools;37.0.0"
+          curl -fsSL --retry 3 https://services.gradle.org/distributions/gradle-9.9.4-bin.zip -o "$RUNNER_TEMP/gradle.zip"
+          echo "b2e9488498a2495d12f499d55c9a16fc48b1961ef051d384e13276e333de9f9b  $RUNNER_TEMP/gradle.zip" | sha256sum -c
+          unzip -q "$RUNNER_TEMP/gradle.zip" -d "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/gradle-9.9.4/bin" >> "$GITHUB_PATH"
+          sudo chown "$(id -un)" /dev/kvm
+      - name: Compile a release build for the test device
+        working-directory: android
+        run: |
+          gradle assembleRelease -PtargetAbis=x86_64 --console plain
+          keytool -genkeypair -alias emulator -keystore "$RUNNER_TEMP/test.p12" -storepass changeit -dname CN=Emulator -keyalg RSA -validity 2
+          "$ANDROID_HOME/build-tools/37.0.0/apksigner" sign --ks "$RUNNER_TEMP/test.p12" --ks-pass pass:changeit --out ../emulator.apk build/outputs/apk/release/*-unsigned.apk
+      - uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d
+        with:
+          api-level: 35
+          arch: x86_64
+          target: default
+          disable-animations: true
+          script: python3 tests/android_smoke.py
