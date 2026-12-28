@@ -1,0 +1,51 @@
+name: Attach verified signed Android preview to a draft
+on:
+  workflow_dispatch:
+    inputs:
+      staging:
+        description: Commit of the signed delivery payload
+        required: true
+      sha256:
+        description: SHA-256 of the signed APK
+        required: true
+permissions:
+  contents: write
+jobs:
+  attach:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      APK: Fire-Axolotl-0.6.0-preview.1-Android.apk
+      TAG: v0.6.0-android-preview.1
+      EXPECTED: ${{ inputs.sha256 }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ inputs.staging }}
+          path: work/delivery
+          persist-credentials: false
+      - name: Reassemble and validate the signed package
+        run: |
+          set -eu
+          curl -fsSL --retry 3 https://maven.mozilla.org/maven2/org/mozilla/geckoview/geckoview/162.0.20261218144139/geckoview-162.0.20261218144139.aar -o work/engine.aar
+          python3 scripts/android_delivery.py work/engine.aar "$APK" work/delivery --restore "$EXPECTED"
+          signer=$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -1)
+          "$signer" verify --print-certs "$APK" | tee work/cert.txt
+          grep -F 'certificate SHA-256 digest: c8e8b572ebbf61224c6a4d2c088e41727b1d79d3e34c447e815dcd53ed54ed5e' work/cert.txt
+          sha256sum "$APK" > "$APK.sha256"
+      - name: Obtain corresponding extension source
+        run: |
+          git archive --format=zip -o Fire-Axolotl-Export.zip HEAD:tools/session-export
+          python3 scripts/fetch_components.py
+          PYTHONPATH=scripts python3 -c 'from desktop_addons import CATALOG,fetch;fetch("search-by-image.tar.gz",CATALOG["sources"]["search-by-image"])'
+      - name: Attach files only to an unpublished draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$(gh release view "$TAG" --json isDraft --jq .isDraft)" = true
+          gh release upload "$TAG" "$APK" "$APK.sha256" Fire-Axolotl-Export.zip work/components/ublock-origin-*-corresponding-source.tar.gz work/amo/search-by-image.tar.gz
+          gh release view "$TAG" --json assets --jq '.assets[]|[.name,.digest,.size]'
