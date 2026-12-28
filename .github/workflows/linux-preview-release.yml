@@ -1,10 +1,14 @@
 name: Publish tested Linux developer preview
 on:
+  workflow_run:
+    workflows: ['Native Linux developer build (not a stable release)']
+    types: [completed]
+    branches: [main]
   workflow_dispatch:
     inputs:
       native_run_id:
         description: Successful reviewed native main-branch build
-        default: '42827574889'
+        default: '52266692449'
         required: true
         type: string
 permissions:
@@ -15,6 +19,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   package:
+    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.id == 52266692449)
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
@@ -42,7 +47,7 @@ jobs:
       - name: Verify source-run provenance before downloading binaries
         env:
           GH_TOKEN: ${{ github.token }}
-          AION_NATIVE_RUN_ID: ${{ inputs.native_run_id }}
+          AION_NATIVE_RUN_ID: ${{ inputs.native_run_id || github.event.workflow_run.id }}
         run: |
           python3 scripts/release_validation.py preflight
           python3 - <<'PY'
@@ -55,13 +60,13 @@ jobs:
         with:
           name: fire-axolotl-linux-developer-build-with-source-NOT-STABLE
           path: work/release-inputs
-          run-id: ${{ inputs.native_run_id }}
+          run-id: ${{ inputs.native_run_id || github.event.workflow_run.id }}
           github-token: ${{ github.token }}
       - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
         with:
           name: native-linux-test-evidence
           path: work/release-evidence
-          run-id: ${{ inputs.native_run_id }}
+          run-id: ${{ inputs.native_run_id || github.event.workflow_run.id }}
           github-token: ${{ github.token }}
       - name: Verify full source, native identity, privacy and test reports
         run: python3 scripts/release_validation.py inputs
@@ -105,7 +110,7 @@ jobs:
         run: python3 tests/native_newtab.py
       - name: Verify current user-owned Aion Endless Run deployment
         run: python3 scripts/check_game_link.py
-      - name: Real toolbar popup, workspace, container menus and two-language accessibility
+      - name: Check the five desktop add-ons and visible toolbar controls
         env:
           AION_NATIVE_BINARY: /usr/lib/fire-axolotl-preview/fire-axolotl
         run: python3 tests/native_tools.py

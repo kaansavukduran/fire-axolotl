@@ -17,8 +17,16 @@ def gh(*args):
 
 
 def main():
-    if os.environ.get('GITHUB_REPOSITORY') != CONFIG['repository'] or os.environ.get('GITHUB_REF_NAME') != 'main' or os.environ.get('GITHUB_EVENT_NAME') != 'workflow_dispatch':
-        raise ValueError('Publishing is restricted to the selected repository main-branch manual workflow')
+    if os.environ.get('GITHUB_REPOSITORY') != CONFIG['repository'] or os.environ.get('GITHUB_REF_NAME') != 'main':
+        raise ValueError('Publishing is restricted to this repository on main')
+    event = os.environ.get('GITHUB_EVENT_NAME')
+    if event == 'workflow_run':
+        run = json.loads(Path(os.environ['GITHUB_EVENT_PATH']).read_text())['workflow_run']
+        if (run['id'] != CONFIG['native_run_id'] or run['conclusion'] != 'success'
+                or run['head_sha'] != CONFIG['source_commit'] or run['head_branch'] != 'main'):
+            raise ValueError('Unexpected native source build')
+    elif event != 'workflow_dispatch':
+        raise ValueError('Unexpected preview event')
     subprocess.run([sys.executable, str(ROOT / 'scripts/check_upstream.py')], check=True)
     dist = ROOT / 'dist'
     expected = {}

@@ -188,7 +188,7 @@ Kurulum mevcut Firefox'un yerine geçmez ve Firefox profilini kullanmaz. Kaldır
 | Windows ARM64 | Henüz yok / Not available |
 | Linux x86_64 | [Önceki AppImage ve Ubuntu .deb sürümü](https://github.com/{CONFIG['repository']}/releases/tag/v0.4.0-dev.20261111-linux) |
 | macOS | Henüz yok / Not available |
-| Android | Henüz yok / Not available |
+| Android 8+ ARM | [Android APK](https://github.com/kaansavukduran/fire-axolotl/releases/tag/v0.6.0-android-preview.1) |
 | iPhone | Henüz yok / Not available |
 
 ### Kaynak ve doğrulama / Source and validation

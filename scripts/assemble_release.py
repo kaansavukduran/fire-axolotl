@@ -61,10 +61,10 @@ Firefox ESR {upstream} tabanlı Fire Axolotl ayrı profil kullanır. Ayarlar →
 | Platform | İndirme / Download | Durum / Status |
 | --- | --- | --- |
 | Linux x86_64 | `fire-axolotl-{version}-linux-x86_64.AppImage` | Ubuntu 24.04 test hedefi; GTK/masaüstü kitaplıkları gerekir. / Tested target: Ubuntu 24.04 with desktop libraries. |
-| Ubuntu 24.04 amd64 | `fire-axolotl-{version}-linux-amd64.deb` | Gerçek paket kurulumu, ilk açılış ve yeniden başlatma test edildi. / Actual installation and 70 installed-browser scenarios tested. |
+| Ubuntu 24.04 amd64 | `fire-axolotl-{version}-linux-amd64.deb` | Gerçek paket kurulumu, ilk açılış ve yeniden başlatma test edildi. / Actual installation and installed-browser scenarios tested. |
 | Windows x64 | [Ayrı Windows sürümleri](https://github.com/{CONFIG["repository"]}/releases) | Bu Linux paketi Windows kurulumu değildir. Eski 153.6 motoru güncel güvenlik sürümü sayılmaz. |
 | macOS | Henüz yok / Not available | Mac derlemesi, Developer ID ve notarization bekliyor. |
-| Android | Henüz yok / Not available | Mobil ön yüz ve imzalı APK bekliyor. |
+| Android 8+ ARM | [Android APK](https://github.com/kaansavukduran/fire-axolotl/releases/tag/v0.6.0-android-preview.1) |
 | iPhone | Henüz yok / Not available | iOS ön yüz, Apple hesabı ve TestFlight/App Store akışı bekliyor. |
 
 ### Linux AppImage
