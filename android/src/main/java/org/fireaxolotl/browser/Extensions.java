@@ -27,8 +27,8 @@ final class Extensions implements WebExtension.ActionDelegate, WebExtension.TabD
                 return GeckoResult.fromValue(new WebExtension.PermissionPromptResponse(allowed,false,false));
             }
         });
-        controller.ensureBuiltIn("resource://android/assets/ublock-origin/",ids[0]).accept(this::attach,e->failed.add(ids[0]));
-        controller.ensureBuiltIn("resource://android/assets/search_by_image/",ids[1]).accept(this::attach,e->failed.add(ids[1]));
+        controller.ensureBuiltIn("resource://android/assets/ublock-origin/",ids[0]).accept(this::attach,e->{android.util.Log.e("Axolotl","Extension initialization",e);failed.add(ids[0]);});
+        controller.ensureBuiltIn("resource://android/assets/search_by_image/",ids[1]).accept(this::attach,e->{android.util.Log.e("Axolotl","Extension initialization",e);failed.add(ids[1]);});
         controller.list().accept(list->{
             for(WebExtension extension:list)if(extension.id.equals(ids[2]))attach(extension);
         });

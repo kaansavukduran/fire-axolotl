@@ -29,10 +29,15 @@ jobs:
           unzip -q "$RUNNER_TEMP/gradle.zip" -d "$RUNNER_TEMP"
           echo "$RUNNER_TEMP/gradle-9.9.4/bin" >> "$GITHUB_PATH"
           sudo chown "$(id -un)" /dev/kvm
+      - uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25
+        with:
+          path: ~/.gradle/caches/modules-2
+          key: android-dependencies-${{ hashFiles('android/build.gradle') }}
       - name: Compile a release build for the test device
         working-directory: android
         run: |
           gradle assembleRelease -PtargetAbis=x86_64 --console plain
+          python3 ../scripts/check_android.py build/outputs/apk/release/*-unsigned.apk
           keytool -genkeypair -alias emulator -keystore "$RUNNER_TEMP/test.p12" -storepass changeit -dname CN=Emulator -keyalg RSA -validity 2
           "$ANDROID_HOME/build-tools/37.0.0/apksigner" sign --ks "$RUNNER_TEMP/test.p12" --ks-pass pass:changeit --out ../emulator.apk build/outputs/apk/release/*-unsigned.apk
       - uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d

@@ -71,5 +71,5 @@ try:
 finally:
     log=adb('logcat','-d')
     print('\n'.join(line[:260] for line in log.splitlines() if any(
-        t in line for t in ['AndroidRuntime:', 'GeckoView:WebExtension',' E Gecko',' F Gecko',' E AndroidRuntime']))[-3800:])
+        t in line for t in [' E AndroidRuntime:', ' E Axolotl:', 'GeckoView:WebExtension',' E Gecko',' F Gecko',' E AndroidRuntime']))[-3800:])
     server.shutdown()
