@@ -1,5 +1,11 @@
 # Fire Axolotl
 
+**[İndir · GitHub Releases](https://github.com/kaansavukduran/fire-axolotl/releases)**
+
+[Windows 0.4 · Setup.exe](https://github.com/kaansavukduran/fire-axolotl/releases/download/v0.4.0-dev.20261111-windows/fire-axolotl-0.4.0-dev.20261111.1-windows-x86_64-Setup.exe) · [Ubuntu 0.4 · .deb](https://github.com/kaansavukduran/fire-axolotl/releases/download/v0.4.0-dev.20261111-linux/fire-axolotl-0.4.0-dev.20261111.1-linux-amd64.deb) · [Linux 0.4 · AppImage](https://github.com/kaansavukduran/fire-axolotl/releases/download/v0.4.0-dev.20261111-linux/fire-axolotl-0.4.0-dev.20261111.1-linux-x86_64.AppImage)
+
+0.4 eski bir geliştirici önizlemesidir. Günlük kullanım için önerilmez.
+
 <img src="branding/icon-256.png" width="112" height="112" alt="Fire Axolotl">
 
 **0.6.0 kaynak sürümü · Firefox ESR 153.9.0esr**

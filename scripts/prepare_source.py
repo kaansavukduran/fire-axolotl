@@ -158,6 +158,16 @@ def remove_local_ai(source):
                              stderr=subprocess.PIPE)
     if reverse.returncode:
         subprocess.run(command, cwd=source, env=env, check=True)
+    # ESR also links a stand-alone shared library with a llama symbol export
+    # table. Removing the backend alone leaves unresolved exports on both OSes.
+    external = source / 'config/external/moz.build'
+    manifest = source / 'browser/installer/package-manifest.in'
+    replace_once(external, 'if CONFIG["MOZ_WIDGET_TOOLKIT"] != "android":\n    DIRS += ["mozinference"]',
+                 '# Fire Axolotl excludes the native inference library.')
+    replace_once(manifest, '@BINPATH@/@DLL_PREFIX@mozinference@DLL_SUFFIX@',
+                 '; Fire Axolotl excludes the native inference library.')
+    if any('mozinference' in file.read_text() for file in [external, manifest]):
+        raise ValueError('Native inference link or packaging entry still present')
     # Detect git treating the tree as a subdirectory and skipping patch paths.
     if 'MLEngine.worker.mjs' in (source / 'toolkit/components/ml/jar.mn').read_text():
         raise ValueError('Local inference resources still present in the build manifest')
