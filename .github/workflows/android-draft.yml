@@ -47,5 +47,11 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           test "$(gh release view "$TAG" --json isDraft --jq .isDraft)" = true
-          gh release upload "$TAG" "$APK" "$APK.sha256" Fire-Axolotl-Export.zip work/components/ublock-origin-*-corresponding-source.tar.gz work/amo/search-by-image.tar.gz
+          python3 scripts/check_android.py "$APK"
+          gh release upload "$TAG" --clobber "$APK" "$APK.sha256"
+          for file in Fire-Axolotl-Export.zip work/components/ublock-origin-*-corresponding-source.tar.gz work/amo/search-by-image.tar.gz; do
+            if ! gh release view "$TAG" --json assets --jq '.assets[].name' | grep -Fxq "$(basename "$file")"; then
+              gh release upload "$TAG" "$file"
+            fi
+          done
           gh release view "$TAG" --json assets --jq '.assets[]|[.name,.digest,.size]'
